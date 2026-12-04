@@ -6,8 +6,6 @@ Built during the **Long Tail: Analytics, Data & Media with Coingecko Data** hack
 
 Solana traders ask three questions in the same minute: *which narrative is being bought?*, *is this new pool real?*, and *what am I actually holding?* Solana Pulse answers all three in one static page — no backend, no key required to review it.
 
-![Rotation tab](docs/screenshot-rotation.png)
-
 ---
 
 ## What it does
@@ -15,7 +13,7 @@ Solana traders ask three questions in the same minute: *which narrative is being
 ### 1. Narrative rotation (not just a leaderboard)
 Eight Solana-relevant narratives (Solana ecosystem, AI, Meme, DePIN, RWA, DeFi, Liquid Staking, Gaming) are rebuilt from their **top 30 constituents**: a market-cap-weighted 24h and 7d return per narrative, plotted in a rotation quadrant so you can see the difference between a narrative with momentum and one merely bouncing after a drawdown.
 
-![Rotation quadrant](docs/screenshot-quadrant.png)
+![Rotation quadrant and generated note](docs/screenshot-rotation.png)
 
 A **generated market note** turns the measured fields into plain sentences (SOL price and 7d move, which narrative holds up best, the liquidity gap between fresh and one-week-old pools, how much of the ecosystem sits in the long tail). Every clause is computed from the data file, never typed by hand — copy it with one button.
 
@@ -27,6 +25,10 @@ Memecoin launches are cheap; liquidity that survives is not. The lab compares:
 - a published **0–100 Survival Score** per fresh pool.
 
 ![Survival lab](docs/screenshot-lab.png)
+
+![Movers](docs/screenshot-movers.png)
+
+![Method and limitations](docs/screenshot-method.png)
 
 **Survival Score weights** (all visible in the app's Method tab):
 
