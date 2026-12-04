@@ -57,7 +57,7 @@ Paste a Solana address (or connect Phantom) and the app reads mainnet directly: 
 | `/coins/categories` | narrative market caps, 24h changes and volumes |
 | CoinGecko Onchain · GeckoTerminal `/networks/solana/pools`, `/trending_pools`, `/new_pools` | pool liquidity, 24h volume, trade counts, pool creation time (cohorts, venue table, Survival Score) |
 
-A **Demo or Analyst key is optional**: `data/snapshot.json` is a real capture committed to the repo, so a judge can open the app and inspect live-shaped data immediately. With a key, **Live prices** refreshes the SOL price and every token row in the browser; the key stays in `localStorage` and is never committed.
+A **Demo or Analyst key is optional**: `data/snapshot.json` is a real capture committed to the repo, so a judge can open the app and inspect live-shaped data immediately. The committed snapshot was taken with a CoinGecko **Analyst** key against `pro-api.coingecko.com` (`meta.fetched_at_utc` records the capture time). With a key, **Live prices** refreshes the SOL price and every token row in the browser; the key stays in `localStorage` and is never committed.
 
 ## How Solana is used
 
@@ -101,7 +101,7 @@ Responses are cached in `data/.cache/` during a build so a run can resume withou
 
 ## Method and limits (also in the app)
 
-- **Coverage.** The pool sample is the highest-volume Solana pools the public API returns (200 pools / 10 pages on the free tier). Pools with no 24h volume are not in it, so the sample is survivorship-biased by construction — the lab says so on the page.
+- **Coverage.** The pool sample is the highest-volume Solana pools the public API returns (up to 200 pools, 10 pages x 20, on the free tier). Pools with no 24h volume are not in it, so the sample is survivorship-biased by construction — the lab says so on the page.
 - **Cross-section, not tracking.** Cohorts are compared at one instant; individual pools are not followed over time.
 - **Weighted returns** are the market-cap-weighted return of each narrative's top 30 constituents — a momentum proxy, not a tradable index.
 - **No fabricated numbers.** Every value in the UI is read from `data/snapshot.json` or from a live API/RPC call made in the browser.
@@ -112,7 +112,11 @@ Market, category and on-chain pool data by [CoinGecko API](https://www.coingecko
 
 ## Demo video
 
-3-minute walkthrough: `TODO_DEMO_LINK` (added before submission).
+[![Solana Pulse demo](https://i.ytimg.com/vi/pQf5QAD5kO4/hqdefault.jpg)](https://www.youtube.com/watch?v=pQf5QAD5kO4)
+
+**2:37 English walkthrough → https://www.youtube.com/watch?v=pQf5QAD5kO4**
+
+Recorded against the live app on 4 December 2026: the rotation quadrant and the generated market note, the Launch Survival Lab with the 0–100 score and its hover breakdown, movers with the long-tail filter, a live wallet read from Solana mainnet, and the Method tab's endpoints, weights and limits. No numbers in the video are mocked — it is the deployed page reading `data/snapshot.json`.
 
 ## License
 
