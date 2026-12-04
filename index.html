@@ -343,6 +343,7 @@
         <option value="pro">Analyst / Pro API (pro-api.coingecko.com)</option>
       </select>
       <input id="apiKey" type="password" placeholder="x-cg-demo-api-key or x-cg-pro-api-key" autocomplete="off" />
+      <input id="rpcUrl" placeholder="Optional Solana RPC URL (e.g. your Helius endpoint)" autocomplete="off" />
     </div>
     <div class="row">
       <button id="btnApiCancel">Cancel</button>
@@ -726,7 +727,12 @@ function inspectWallet(addr) {
     return;
   }
   box.innerHTML = '<span class="muted">Querying Solana mainnet…</span>';
-  var RPCS = ["https://api.mainnet.solana.com", "https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"];
+  var custom = (localStorage.getItem("sol_rpc_url") || "").trim();
+  var RPCS = (custom ? [custom] : []).concat([
+    "https://api.mainnet.solana.com",
+    "https://api.mainnet-beta.solana.com",
+    "https://solana-rpc.publicnode.com"
+  ]);
   var headers = { "Content-Type": "application/json" };
   function callOn(rpc, body) {
     return fetch(rpc, { method: "POST", headers: headers, body: JSON.stringify(body) }).then(function (r) {
@@ -739,41 +745,53 @@ function inspectWallet(addr) {
   function call(body) {
     var i = 0;
     function attempt() {
-      if (i >= RPCS.length) return Promise.reject(new Error("every public RPC refused this call"));
-      var rpc = RPCS[i++];
-      return callOn(rpc, body).catch(function () { return attempt(); });
+      if (i >= RPCS.length) return Promise.reject(new Error("no public RPC answered this call"));
+      return callOn(RPCS[i++], body).catch(function () { return attempt(); });
     }
     return attempt();
   }
+  function soft(body) { return call(body).catch(function (e) { return { __error: e.message }; }); }
+
+  var solPrice = (DATA && DATA.sol && DATA.sol.current_price) || 0;
   Promise.all([
-    call({ jsonrpc: "2.0", id: 1, method: "getBalance", params: [addr] }),
-    call({ jsonrpc: "2.0", id: 2, method: "getTokenAccountsByOwner", params: [addr, { programId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" }, { encoding: "jsonParsed" }] }),
-    call({ jsonrpc: "2.0", id: 3, method: "getSignaturesForAddress", params: [addr, { limit: 10 }] })
+    soft({ jsonrpc: "2.0", id: 1, method: "getBalance", params: [addr] }),
+    soft({ jsonrpc: "2.0", id: 2, method: "getTokenAccountsByOwner", params: [addr, { programId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" }, { encoding: "jsonParsed" }] }),
+    soft({ jsonrpc: "2.0", id: 3, method: "getSignaturesForAddress", params: [addr, { limit: 10 }] })
   ]).then(function (res) {
     var bal = res[0], tok = res[1], sig = res[2];
-    if (bal.error || tok.error) throw new Error((bal.error && bal.error.message) || (tok.error && tok.error.message));
-    var lamports = (bal.result && bal.result.value) || 0;
-    var sol = lamports / 1e9;
-    var solPrice = (DATA && DATA.sol && DATA.sol.current_price) || 0;
-    var accounts = (tok.result && tok.result.value) || [];
-    var sigs = (sig.result) || [];
+    var balOk = !bal.__error;
+    var sol = balOk ? (((bal.result || {}).value) || 0) / 1e9 : null;
+    var accounts = (!tok.__error && tok.result && tok.result.value) || [];
+    var sigs = (!sig.__error && sig.result) || [];
     var holdings = accounts.map(function (a) {
       var info = (a.account && a.account.data && a.account.data.parsed && a.account.data.parsed.info) || {};
       return { mint: info.mint, amount: (info.tokenAmount && info.tokenAmount.uiAmount) || 0 };
     }).filter(function (h) { return h.amount > 0; }).sort(function (a, b) { return b.amount - a.amount; }).slice(0, 10);
 
+    var tokenCard = tok.__error
+      ? '<div class="kpi-val" style="font-size:1rem">unavailable</div><div class="kpi-sub">public RPC refused getTokenAccountsByOwner</div>'
+      : '<div class="kpi-val">' + accounts.length + '</div><div class="kpi-sub">SPL accounts · ' + holdings.length + ' non-empty</div>';
+    var sigCard = sig.__error
+      ? '<div class="kpi-val" style="font-size:1rem">unavailable</div><div class="kpi-sub">' + esc(sig.__error) + '</div>'
+      : '<div class="kpi-val">' + sigs.length + '</div><div class="kpi-sub">latest signatures</div>';
+
     box.innerHTML =
       '<div class="grid-4" style="margin-top:6px">' +
-      '<div class="card"><div class="kpi-label">SOL balance</div><div class="kpi-val">' + sol.toFixed(4) + '</div><div class="kpi-sub">≈ ' + fmtUsd(sol * solPrice) + ' at ' + fmtUsd(solPrice) + '</div></div>' +
-      '<div class="card"><div class="kpi-label">SPL token accounts</div><div class="kpi-val">' + accounts.length + '</div><div class="kpi-sub">non-empty: ' + holdings.length + '</div></div>' +
-      '<div class="card"><div class="kpi-label">Recent signatures</div><div class="kpi-val">' + sigs.length + '</div><div class="kpi-sub">latest 10 requests</div></div>' +
-      '<div class="card"><div class="kpi-label">Source</div><div class="kpi-val" style="font-size:1rem">Mainnet RPC</div><div class="kpi-sub">read-only</div></div>' +
+      '<div class="card"><div class="kpi-label">SOL balance</div>' +
+        (balOk
+          ? '<div class="kpi-val">' + sol.toFixed(4) + '</div><div class="kpi-sub">≈ ' + fmtUsd(sol * solPrice) + ' at ' + fmtUsd(solPrice) + '</div>'
+          : '<div class="kpi-val" style="font-size:1rem">unavailable</div><div class="kpi-sub">' + esc(bal.__error) + '</div>') +
+      '</div>' +
+      '<div class="card"><div class="kpi-label">SPL token accounts</div>' + tokenCard + '</div>' +
+      '<div class="card"><div class="kpi-label">Recent activity</div>' + sigCard + '</div>' +
+      '<div class="card"><div class="kpi-label">Source</div><div class="kpi-val" style="font-size:1rem">Mainnet RPC</div><div class="kpi-sub">read-only' + (custom ? " · custom" : "") + '</div></div>' +
       '</div>' +
       (holdings.length ? '<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Mint</th><th>UI amount</th></tr></thead><tbody>' +
         holdings.map(function (h) { return "<tr><td><code>" + esc(h.mint) + "</code></td><td>" + h.amount.toLocaleString("en-US", { maximumFractionDigits: 4 }) + "</td></tr>"; }).join("") +
-        "</tbody></table></div>" : '<p class="small" style="margin-top:10px">No non-zero SPL token accounts returned.</p>');
+        "</tbody></table></div>" : "") +
+      (tok.__error ? '<p class="small" style="margin-top:10px">Public Solana RPCs rate-limit by IP and some block <code>getTokenAccountsByOwner</code>. Add your own RPC URL under “API key” to see SPL holdings.</p>' : "");
   }).catch(function (err) {
-    box.innerHTML = '<span class="neg">RPC query failed: ' + esc(err.message) + '. Public endpoints rate-limit by IP; try again shortly or use another address.</span>';
+    box.innerHTML = '<span class="neg">Wallet query failed: ' + esc(err.message) + '.</span>';
   });
 }
 
@@ -829,6 +847,7 @@ function wireUi() {
   document.getElementById("btnApiModal").addEventListener("click", function () {
     document.getElementById("apiKey").value = localStorage.getItem("cg_api_key") || "";
     document.getElementById("apiTier").value = localStorage.getItem("cg_api_tier") || "demo";
+    document.getElementById("rpcUrl").value = localStorage.getItem("sol_rpc_url") || "";
     document.getElementById("apiStatus").textContent = "";
     modal.classList.add("open");
     document.getElementById("apiKey").focus();
@@ -837,6 +856,7 @@ function wireUi() {
   document.getElementById("btnApiSave").addEventListener("click", function () {
     localStorage.setItem("cg_api_key", document.getElementById("apiKey").value.trim());
     localStorage.setItem("cg_api_tier", document.getElementById("apiTier").value);
+    localStorage.setItem("sol_rpc_url", document.getElementById("rpcUrl").value.trim());
     document.getElementById("apiStatus").textContent = "Saved locally. Use “Live prices” to refresh.";
     modal.classList.remove("open");
   });
