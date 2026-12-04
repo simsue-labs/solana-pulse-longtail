@@ -466,9 +466,9 @@ def build_note(narratives, buckets, new_pool_board, conc, sol):
         )
     if conc:
         parts.append(
-            f"The top 10 Solana tokens hold {conc['top10_share']:.1f}% of tracked ecosystem market "
-            f"cap; the long tail of the remaining {conc['tracked_tokens'] - 10} tokens is "
-            f"{conc['long_tail_share']:.1f}%."
+            f"In CoinGecko's solana-ecosystem category ({conc['tracked_tokens']} tokens, stablecoins and "
+            f"wrapped assets included) the top 10 hold {conc['top10_share']:.1f}% of market cap and the "
+            f"remaining {conc['tracked_tokens'] - 10} hold {conc['long_tail_share']:.1f}%."
         )
     return " ".join(parts)
 

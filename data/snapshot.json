@@ -1,6 +1,6 @@
 {
   "meta": {
-    "fetched_at_utc": "2026-12-04T12:46:37Z",
+    "fetched_at_utc": "2026-12-04T12:53:22Z",
     "generator": "scripts/fetch_snapshot.py",
     "methodology_version": "2.0",
     "sources": [
@@ -1011,7 +1011,7 @@
         "sellers": 16021,
         "unique_traders": 29134
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 88.3,
       "score_parts": {
         "liquidity": 40.0,
@@ -1038,7 +1038,7 @@
         "sellers": 9876,
         "unique_traders": 10013
       },
-      "age_days": 1.374,
+      "age_days": 1.379,
       "score": 25.0,
       "score_parts": {
         "liquidity": 5.4,
@@ -1065,7 +1065,7 @@
         "sellers": 2987,
         "unique_traders": 3107
       },
-      "age_days": 2.187,
+      "age_days": 2.192,
       "score": 92.0,
       "score_parts": {
         "liquidity": 40.0,
@@ -1092,7 +1092,7 @@
         "sellers": 6270,
         "unique_traders": 13987
       },
-      "age_days": 0.69,
+      "age_days": 0.695,
       "score": 47.1,
       "score_parts": {
         "liquidity": 26.5,
@@ -1119,7 +1119,7 @@
         "sellers": 14833,
         "unique_traders": 20683
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 98.9,
       "score_parts": {
         "liquidity": 40.0,
@@ -1146,7 +1146,7 @@
         "sellers": 8181,
         "unique_traders": 12570
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 94.7,
       "score_parts": {
         "liquidity": 40.0,
@@ -1173,7 +1173,7 @@
         "sellers": 2499,
         "unique_traders": 3040
       },
-      "age_days": 1.511,
+      "age_days": 1.516,
       "score": 90.0,
       "score_parts": {
         "liquidity": 40.0,
@@ -1200,7 +1200,7 @@
         "sellers": 6600,
         "unique_traders": 12990
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 96.2,
       "score_parts": {
         "liquidity": 36.5,
@@ -1227,7 +1227,7 @@
         "sellers": 12637,
         "unique_traders": 20883
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 58.7,
       "score_parts": {
         "liquidity": 19.0,
@@ -1254,7 +1254,7 @@
         "sellers": 8571,
         "unique_traders": 11366
       },
-      "age_days": 0.426,
+      "age_days": 0.43,
       "score": 54.2,
       "score_parts": {
         "liquidity": 26.2,
@@ -1281,7 +1281,7 @@
         "sellers": 4851,
         "unique_traders": 7772
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 99.6,
       "score_parts": {
         "liquidity": 40.0,
@@ -1308,7 +1308,7 @@
         "sellers": 905,
         "unique_traders": 1617
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 97.1,
       "score_parts": {
         "liquidity": 40.0,
@@ -1335,7 +1335,7 @@
         "sellers": 4318,
         "unique_traders": 11569
       },
-      "age_days": 1.47,
+      "age_days": 1.475,
       "score": 18.2,
       "score_parts": {
         "liquidity": 4.5,
@@ -1362,7 +1362,7 @@
         "sellers": 8360,
         "unique_traders": 11538
       },
-      "age_days": 0.487,
+      "age_days": 0.492,
       "score": 40.8,
       "score_parts": {
         "liquidity": 17.1,
@@ -1389,7 +1389,7 @@
         "sellers": 5631,
         "unique_traders": 7513
       },
-      "age_days": 56.159,
+      "age_days": 56.163,
       "score": 59.5,
       "score_parts": {
         "liquidity": 19.6,
@@ -1416,7 +1416,7 @@
         "sellers": 6363,
         "unique_traders": 11720
       },
-      "age_days": 217.531,
+      "age_days": 217.535,
       "score": 98.0,
       "score_parts": {
         "liquidity": 40.0,
@@ -1443,7 +1443,7 @@
         "sellers": 45171,
         "unique_traders": 48241
       },
-      "age_days": 2.921,
+      "age_days": 2.926,
       "score": 72.3,
       "score_parts": {
         "liquidity": 20.1,
@@ -1470,7 +1470,7 @@
         "sellers": 6085,
         "unique_traders": 10545
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 91.6,
       "score_parts": {
         "liquidity": 32.1,
@@ -1497,7 +1497,7 @@
         "sellers": 10027,
         "unique_traders": 17316
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 92.4,
       "score_parts": {
         "liquidity": 33.2,
@@ -1524,7 +1524,7 @@
         "sellers": 10,
         "unique_traders": 1519
       },
-      "age_days": 3.428,
+      "age_days": 3.432,
       "score": 50.7,
       "score_parts": {
         "liquidity": 27.6,
@@ -1551,7 +1551,7 @@
         "sellers": 5932,
         "unique_traders": 7208
       },
-      "age_days": 209.424,
+      "age_days": 209.429,
       "score": 99.9,
       "score_parts": {
         "liquidity": 40.0,
@@ -1578,7 +1578,7 @@
         "sellers": 2550,
         "unique_traders": 3666
       },
-      "age_days": 14.723,
+      "age_days": 14.728,
       "score": 74.6,
       "score_parts": {
         "liquidity": 36.9,
@@ -1605,7 +1605,7 @@
         "sellers": 1967,
         "unique_traders": 2373
       },
-      "age_days": 1.896,
+      "age_days": 1.9,
       "score": 75.0,
       "score_parts": {
         "liquidity": 38.6,
@@ -1632,7 +1632,7 @@
         "sellers": 2820,
         "unique_traders": 2858
       },
-      "age_days": 0.268,
+      "age_days": 0.273,
       "score": 19.2,
       "score_parts": {
         "liquidity": 1.6,
@@ -1659,7 +1659,7 @@
         "sellers": 431,
         "unique_traders": 462
       },
-      "age_days": 0.58,
+      "age_days": 0.585,
       "score": 87.8,
       "score_parts": {
         "liquidity": 40.0,
@@ -1686,7 +1686,7 @@
         "sellers": 1614,
         "unique_traders": 2675
       },
-      "age_days": 217.529,
+      "age_days": 217.534,
       "score": 99.8,
       "score_parts": {
         "liquidity": 40.0,
@@ -1713,7 +1713,7 @@
         "sellers": 8412,
         "unique_traders": 10175
       },
-      "age_days": 0.375,
+      "age_days": 0.38,
       "score": 17.3,
       "score_parts": {
         "liquidity": 2.6,
@@ -1740,7 +1740,7 @@
         "sellers": 4728,
         "unique_traders": 8044
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 75.9,
       "score_parts": {
         "liquidity": 28.7,
@@ -1767,7 +1767,7 @@
         "sellers": 33,
         "unique_traders": 2938
       },
-      "age_days": 1.063,
+      "age_days": 1.067,
       "score": 25.5,
       "score_parts": {
         "liquidity": 0.0,
@@ -1794,7 +1794,7 @@
         "sellers": 2,
         "unique_traders": 3
       },
-      "age_days": 230.781,
+      "age_days": 230.786,
       "score": 39.7,
       "score_parts": {
         "liquidity": 0.0,
@@ -1821,7 +1821,7 @@
         "sellers": 7059,
         "unique_traders": 8942
       },
-      "age_days": 322.809,
+      "age_days": 322.814,
       "score": 66.2,
       "score_parts": {
         "liquidity": 26.2,
@@ -1848,7 +1848,7 @@
         "sellers": 130,
         "unique_traders": 182
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 99.7,
       "score_parts": {
         "liquidity": 40.0,
@@ -1875,7 +1875,7 @@
         "sellers": 1310,
         "unique_traders": 1360
       },
-      "age_days": 0.259,
+      "age_days": 0.264,
       "score": 19.5,
       "score_parts": {
         "liquidity": 1.6,
@@ -1902,7 +1902,7 @@
         "sellers": 2452,
         "unique_traders": 2481
       },
-      "age_days": 0.26,
+      "age_days": 0.265,
       "score": 19.1,
       "score_parts": {
         "liquidity": 1.7,
@@ -1929,7 +1929,7 @@
         "sellers": 7350,
         "unique_traders": 12114
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 87.3,
       "score_parts": {
         "liquidity": 27.4,
@@ -1956,7 +1956,7 @@
         "sellers": 4507,
         "unique_traders": 4760
       },
-      "age_days": 1.171,
+      "age_days": 1.175,
       "score": 24.8,
       "score_parts": {
         "liquidity": 1.8,
@@ -1983,7 +1983,7 @@
         "sellers": 7349,
         "unique_traders": 9931
       },
-      "age_days": 756.522,
+      "age_days": 756.527,
       "score": 92.5,
       "score_parts": {
         "liquidity": 40.0,
@@ -2010,7 +2010,7 @@
         "sellers": 204,
         "unique_traders": 247
       },
-      "age_days": 1.674,
+      "age_days": 1.679,
       "score": 66.6,
       "score_parts": {
         "liquidity": 12.7,
@@ -2037,7 +2037,7 @@
         "sellers": 78,
         "unique_traders": 2012
       },
-      "age_days": 1.267,
+      "age_days": 1.272,
       "score": 10.9,
       "score_parts": {
         "liquidity": 1.4,
@@ -2064,7 +2064,7 @@
         "sellers": 2238,
         "unique_traders": 4760
       },
-      "age_days": 217.53,
+      "age_days": 217.534,
       "score": 75.7,
       "score_parts": {
         "liquidity": 18.7,
@@ -2091,7 +2091,7 @@
         "sellers": 241,
         "unique_traders": 332
       },
-      "age_days": 4.258,
+      "age_days": 4.263,
       "score": 70.1,
       "score_parts": {
         "liquidity": 20.1,
@@ -2118,7 +2118,7 @@
         "sellers": 6890,
         "unique_traders": 10561
       },
-      "age_days": 61.284,
+      "age_days": 61.289,
       "score": 64.4,
       "score_parts": {
         "liquidity": 24.5,
@@ -2145,7 +2145,7 @@
         "sellers": 31,
         "unique_traders": 2932
       },
-      "age_days": 0.776,
+      "age_days": 0.78,
       "score": 21.8,
       "score_parts": {
         "liquidity": 0.0,
@@ -2172,7 +2172,7 @@
         "sellers": 2854,
         "unique_traders": 2899
       },
-      "age_days": 0.316,
+      "age_days": 0.32,
       "score": 19.2,
       "score_parts": {
         "liquidity": 1.7,
@@ -2199,7 +2199,7 @@
         "sellers": 2549,
         "unique_traders": 4621
       },
-      "age_days": 1.058,
+      "age_days": 1.063,
       "score": 35.3,
       "score_parts": {
         "liquidity": 1.9,
@@ -2226,7 +2226,7 @@
         "sellers": 2341,
         "unique_traders": 2366
       },
-      "age_days": 0.203,
+      "age_days": 0.207,
       "score": 19.4,
       "score_parts": {
         "liquidity": 1.8,
@@ -2253,7 +2253,7 @@
         "sellers": 28,
         "unique_traders": 1963
       },
-      "age_days": 0.773,
+      "age_days": 0.778,
       "score": 26.3,
       "score_parts": {
         "liquidity": 0.0,
@@ -2280,7 +2280,7 @@
         "sellers": 3172,
         "unique_traders": 5257
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 88.5,
       "score_parts": {
         "liquidity": 28.6,
@@ -2307,7 +2307,7 @@
         "sellers": 2831,
         "unique_traders": 2877
       },
-      "age_days": 0.418,
+      "age_days": 0.423,
       "score": 19.0,
       "score_parts": {
         "liquidity": 1.6,
@@ -2334,7 +2334,7 @@
         "sellers": 4655,
         "unique_traders": 4770
       },
-      "age_days": 0.307,
+      "age_days": 0.312,
       "score": 19.1,
       "score_parts": {
         "liquidity": 1.6,
@@ -2361,7 +2361,7 @@
         "sellers": 20,
         "unique_traders": 2028
       },
-      "age_days": 0.531,
+      "age_days": 0.536,
       "score": 23.6,
       "score_parts": {
         "liquidity": 0.0,
@@ -2388,7 +2388,7 @@
         "sellers": 11186,
         "unique_traders": 11240
       },
-      "age_days": 0.568,
+      "age_days": 0.573,
       "score": 17.6,
       "score_parts": {
         "liquidity": 2.8,
@@ -2415,7 +2415,7 @@
         "sellers": 25454,
         "unique_traders": 27514
       },
-      "age_days": 3.552,
+      "age_days": 3.556,
       "score": 72.1,
       "score_parts": {
         "liquidity": 18.5,
@@ -2442,7 +2442,7 @@
         "sellers": 2837,
         "unique_traders": 2859
       },
-      "age_days": 0.092,
+      "age_days": 0.097,
       "score": 19.0,
       "score_parts": {
         "liquidity": 1.7,
@@ -2469,7 +2469,7 @@
         "sellers": 2417,
         "unique_traders": 2446
       },
-      "age_days": 0.662,
+      "age_days": 0.667,
       "score": 19.6,
       "score_parts": {
         "liquidity": 1.7,
@@ -2496,7 +2496,7 @@
         "sellers": 4347,
         "unique_traders": 4363
       },
-      "age_days": 1.514,
+      "age_days": 1.519,
       "score": 20.0,
       "score_parts": {
         "liquidity": 2.9,
@@ -2523,7 +2523,7 @@
         "sellers": 1336,
         "unique_traders": 1384
       },
-      "age_days": 0.257,
+      "age_days": 0.262,
       "score": 19.7,
       "score_parts": {
         "liquidity": 1.8,
@@ -2550,7 +2550,7 @@
         "sellers": 18,
         "unique_traders": 2025
       },
-      "age_days": 0.983,
+      "age_days": 0.987,
       "score": 14.1,
       "score_parts": {
         "liquidity": 0.0,
@@ -2577,7 +2577,7 @@
         "sellers": 27,
         "unique_traders": 1974
       },
-      "age_days": 0.355,
+      "age_days": 0.359,
       "score": 26.1,
       "score_parts": {
         "liquidity": 0.0,
@@ -2604,7 +2604,7 @@
         "sellers": 19320,
         "unique_traders": 19387
       },
-      "age_days": 0.531,
+      "age_days": 0.535,
       "score": 20.4,
       "score_parts": {
         "liquidity": 2.5,
@@ -2631,7 +2631,7 @@
         "sellers": 5229,
         "unique_traders": 7217
       },
-      "age_days": 0.301,
+      "age_days": 0.306,
       "score": 49.0,
       "score_parts": {
         "liquidity": 23.0,
@@ -2658,7 +2658,7 @@
         "sellers": 18,
         "unique_traders": 2025
       },
-      "age_days": 0.304,
+      "age_days": 0.309,
       "score": 23.5,
       "score_parts": {
         "liquidity": 0.0,
@@ -2685,7 +2685,7 @@
         "sellers": 3958,
         "unique_traders": 7047
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 96.1,
       "score_parts": {
         "liquidity": 40.0,
@@ -2712,7 +2712,7 @@
         "sellers": 2827,
         "unique_traders": 2866
       },
-      "age_days": 0.53,
+      "age_days": 0.535,
       "score": 18.9,
       "score_parts": {
         "liquidity": 1.6,
@@ -2739,7 +2739,7 @@
         "sellers": 485,
         "unique_traders": 558
       },
-      "age_days": 1.031,
+      "age_days": 1.036,
       "score": 23.4,
       "score_parts": {
         "liquidity": 1.5,
@@ -2766,7 +2766,7 @@
         "sellers": 2560,
         "unique_traders": 4645
       },
-      "age_days": 455.241,
+      "age_days": 455.246,
       "score": 50.6,
       "score_parts": {
         "liquidity": 11.7,
@@ -2793,7 +2793,7 @@
         "sellers": 17,
         "unique_traders": 2026
       },
-      "age_days": 0.529,
+      "age_days": 0.534,
       "score": 23.7,
       "score_parts": {
         "liquidity": 0.0,
@@ -2820,7 +2820,7 @@
         "sellers": 167,
         "unique_traders": 2141
       },
-      "age_days": 0.179,
+      "age_days": 0.183,
       "score": 24.2,
       "score_parts": {
         "liquidity": 0.0,
@@ -2847,7 +2847,7 @@
         "sellers": 6548,
         "unique_traders": 9443
       },
-      "age_days": 56.332,
+      "age_days": 56.337,
       "score": 67.1,
       "score_parts": {
         "liquidity": 27.9,
@@ -2874,7 +2874,7 @@
         "sellers": 3644,
         "unique_traders": 5573
       },
-      "age_days": 56.927,
+      "age_days": 56.932,
       "score": 72.0,
       "score_parts": {
         "liquidity": 28.4,
@@ -2901,7 +2901,7 @@
         "sellers": 3185,
         "unique_traders": 5475
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 93.3,
       "score_parts": {
         "liquidity": 33.5,
@@ -2928,7 +2928,7 @@
         "sellers": 304,
         "unique_traders": 334
       },
-      "age_days": 0.088,
+      "age_days": 0.092,
       "score": 64.8,
       "score_parts": {
         "liquidity": 17.8,
@@ -2955,7 +2955,7 @@
         "sellers": 4574,
         "unique_traders": 4982
       },
-      "age_days": 174.868,
+      "age_days": 174.872,
       "score": 94.8,
       "score_parts": {
         "liquidity": 40.0,
@@ -2982,7 +2982,7 @@
         "sellers": 2557,
         "unique_traders": 3776
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 99.3,
       "score_parts": {
         "liquidity": 40.0,
@@ -3009,7 +3009,7 @@
         "sellers": 2830,
         "unique_traders": 2870
       },
-      "age_days": 0.424,
+      "age_days": 0.429,
       "score": 19.0,
       "score_parts": {
         "liquidity": 1.7,
@@ -3036,7 +3036,7 @@
         "sellers": 35,
         "unique_traders": 2459
       },
-      "age_days": 0.451,
+      "age_days": 0.456,
       "score": 25.3,
       "score_parts": {
         "liquidity": 0.0,
@@ -3063,7 +3063,7 @@
         "sellers": 1217,
         "unique_traders": 2739
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 94.0,
       "score_parts": {
         "liquidity": 35.2,
@@ -3090,7 +3090,7 @@
         "sellers": 210,
         "unique_traders": 216
       },
-      "age_days": 0.461,
+      "age_days": 0.465,
       "score": 85.7,
       "score_parts": {
         "liquidity": 37.7,
@@ -3117,7 +3117,7 @@
         "sellers": 1277,
         "unique_traders": 1297
       },
-      "age_days": 0.126,
+      "age_days": 0.131,
       "score": 19.2,
       "score_parts": {
         "liquidity": 1.4,
@@ -3144,7 +3144,7 @@
         "sellers": 1307,
         "unique_traders": 2463
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 98.4,
       "score_parts": {
         "liquidity": 40.0,
@@ -3171,7 +3171,7 @@
         "sellers": 1191,
         "unique_traders": 1915
       },
-      "age_days": 217.53,
+      "age_days": 217.535,
       "score": 61.8,
       "score_parts": {
         "liquidity": 22.8,
@@ -3198,7 +3198,7 @@
         "sellers": 6051,
         "unique_traders": 6107
       },
-      "age_days": 0.565,
+      "age_days": 0.57,
       "score": 15.8,
       "score_parts": {
         "liquidity": 2.4,
@@ -3225,7 +3225,7 @@
         "sellers": 914,
         "unique_traders": 962
       },
-      "age_days": 0.947,
+      "age_days": 0.952,
       "score": 19.7,
       "score_parts": {
         "liquidity": 1.7,
@@ -3252,7 +3252,7 @@
         "sellers": 3324,
         "unique_traders": 5629
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 65.4,
       "score_parts": {
         "liquidity": 26.8,
@@ -3279,7 +3279,7 @@
         "sellers": 870,
         "unique_traders": 1807
       },
-      "age_days": 785.143,
+      "age_days": 785.148,
       "score": 99.8,
       "score_parts": {
         "liquidity": 40.0,
@@ -3306,7 +3306,7 @@
         "sellers": 3661,
         "unique_traders": 5669
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 68.7,
       "score_parts": {
         "liquidity": 17.4,
@@ -3333,7 +3333,7 @@
         "sellers": 680,
         "unique_traders": 856
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 99.6,
       "score_parts": {
         "liquidity": 40.0,
@@ -3360,7 +3360,7 @@
         "sellers": 5494,
         "unique_traders": 7766
       },
-      "age_days": 435.306,
+      "age_days": 435.31,
       "score": 82.4,
       "score_parts": {
         "liquidity": 29.2,
@@ -3387,7 +3387,7 @@
         "sellers": 2197,
         "unique_traders": 3822
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 79.5,
       "score_parts": {
         "liquidity": 19.8,
@@ -3414,7 +3414,7 @@
         "sellers": 2858,
         "unique_traders": 2892
       },
-      "age_days": 0.83,
+      "age_days": 0.834,
       "score": 18.7,
       "score_parts": {
         "liquidity": 1.6,
@@ -3441,7 +3441,7 @@
         "sellers": 4663,
         "unique_traders": 5891
       },
-      "age_days": 0.643,
+      "age_days": 0.648,
       "score": 48.0,
       "score_parts": {
         "liquidity": 21.3,
@@ -3468,7 +3468,7 @@
         "sellers": 4109,
         "unique_traders": 6596
       },
-      "age_days": 546.056,
+      "age_days": 546.061,
       "score": 69.7,
       "score_parts": {
         "liquidity": 25.9,
@@ -3495,7 +3495,7 @@
         "sellers": 18,
         "unique_traders": 2028
       },
-      "age_days": 0.714,
+      "age_days": 0.719,
       "score": 22.6,
       "score_parts": {
         "liquidity": 0.0,
@@ -3522,7 +3522,7 @@
         "sellers": 4691,
         "unique_traders": 5349
       },
-      "age_days": 0.841,
+      "age_days": 0.845,
       "score": 32.3,
       "score_parts": {
         "liquidity": 11.7,
@@ -3549,7 +3549,7 @@
         "sellers": 5102,
         "unique_traders": 7372
       },
-      "age_days": 114.08,
+      "age_days": 114.085,
       "score": 95.8,
       "score_parts": {
         "liquidity": 37.0,
@@ -3576,7 +3576,7 @@
         "sellers": 4602,
         "unique_traders": 5550
       },
-      "age_days": 0.925,
+      "age_days": 0.93,
       "score": 36.5,
       "score_parts": {
         "liquidity": 14.9,
@@ -3603,7 +3603,7 @@
         "sellers": 2337,
         "unique_traders": 2364
       },
-      "age_days": 0.712,
+      "age_days": 0.717,
       "score": 19.1,
       "score_parts": {
         "liquidity": 1.6,
@@ -3630,7 +3630,7 @@
         "sellers": 164,
         "unique_traders": 2174
       },
-      "age_days": 0.462,
+      "age_days": 0.467,
       "score": 19.4,
       "score_parts": {
         "liquidity": 0.0,
@@ -3657,7 +3657,7 @@
         "sellers": 14,
         "unique_traders": 2020
       },
-      "age_days": 0.532,
+      "age_days": 0.537,
       "score": 21.4,
       "score_parts": {
         "liquidity": 0.0,
@@ -3684,7 +3684,7 @@
         "sellers": 359,
         "unique_traders": 405
       },
-      "age_days": 0.82,
+      "age_days": 0.825,
       "score": 19.5,
       "score_parts": {
         "liquidity": 1.5,
@@ -3711,7 +3711,7 @@
         "sellers": 132,
         "unique_traders": 198
       },
-      "age_days": 214.304,
+      "age_days": 214.309,
       "score": 79.5,
       "score_parts": {
         "liquidity": 30.7,
@@ -3738,7 +3738,7 @@
         "sellers": 202,
         "unique_traders": 2121
       },
-      "age_days": 0.888,
+      "age_days": 0.893,
       "score": 24.1,
       "score_parts": {
         "liquidity": 0.0,
@@ -3765,7 +3765,7 @@
         "sellers": 1533,
         "unique_traders": 2732
       },
-      "age_days": 0.668,
+      "age_days": 0.672,
       "score": 34.7,
       "score_parts": {
         "liquidity": 7.3,
@@ -3792,7 +3792,7 @@
         "sellers": 2464,
         "unique_traders": 4783
       },
-      "age_days": 0.724,
+      "age_days": 0.729,
       "score": 28.5,
       "score_parts": {
         "liquidity": 3.1,
@@ -3819,7 +3819,7 @@
         "sellers": 2376,
         "unique_traders": 4538
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 90.0,
       "score_parts": {
         "liquidity": 30.1,
@@ -3846,7 +3846,7 @@
         "sellers": 14,
         "unique_traders": 1988
       },
-      "age_days": 0.522,
+      "age_days": 0.527,
       "score": 27.1,
       "score_parts": {
         "liquidity": 0.0,
@@ -3873,7 +3873,7 @@
         "sellers": 34,
         "unique_traders": 919
       },
-      "age_days": 0.267,
+      "age_days": 0.272,
       "score": 55.9,
       "score_parts": {
         "liquidity": 29.0,
@@ -3900,7 +3900,7 @@
         "sellers": 12,
         "unique_traders": 2019
       },
-      "age_days": 0.258,
+      "age_days": 0.263,
       "score": 22.9,
       "score_parts": {
         "liquidity": 0.0,
@@ -3927,7 +3927,7 @@
         "sellers": 4,
         "unique_traders": 4
       },
-      "age_days": 230.781,
+      "age_days": 230.786,
       "score": 39.1,
       "score_parts": {
         "liquidity": 0.0,
@@ -3954,7 +3954,7 @@
         "sellers": 584,
         "unique_traders": 626
       },
-      "age_days": 0.415,
+      "age_days": 0.419,
       "score": 17.6,
       "score_parts": {
         "liquidity": 1.5,
@@ -3981,7 +3981,7 @@
         "sellers": 2661,
         "unique_traders": 2676
       },
-      "age_days": 0.858,
+      "age_days": 0.862,
       "score": 19.2,
       "score_parts": {
         "liquidity": 2.3,
@@ -4008,7 +4008,7 @@
         "sellers": 3953,
         "unique_traders": 4528
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 99.5,
       "score_parts": {
         "liquidity": 40.0,
@@ -4035,7 +4035,7 @@
         "sellers": 2833,
         "unique_traders": 3197
       },
-      "age_days": 217.53,
+      "age_days": 217.534,
       "score": 97.0,
       "score_parts": {
         "liquidity": 40.0,
@@ -4062,7 +4062,7 @@
         "sellers": 4111,
         "unique_traders": 4614
       },
-      "age_days": 0.841,
+      "age_days": 0.846,
       "score": 22.2,
       "score_parts": {
         "liquidity": 5.6,
@@ -4089,7 +4089,7 @@
         "sellers": 1153,
         "unique_traders": 1808
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 92.9,
       "score_parts": {
         "liquidity": 40.0,
@@ -4116,7 +4116,7 @@
         "sellers": 939,
         "unique_traders": 2712
       },
-      "age_days": 170.706,
+      "age_days": 170.711,
       "score": 73.2,
       "score_parts": {
         "liquidity": 32.9,
@@ -4143,7 +4143,7 @@
         "sellers": 213,
         "unique_traders": 2251
       },
-      "age_days": 0.726,
+      "age_days": 0.73,
       "score": 23.9,
       "score_parts": {
         "liquidity": 0.0,
@@ -4170,7 +4170,7 @@
         "sellers": 1024,
         "unique_traders": 1035
       },
-      "age_days": 0.144,
+      "age_days": 0.149,
       "score": 19.0,
       "score_parts": {
         "liquidity": 1.4,
@@ -4197,7 +4197,7 @@
         "sellers": 25,
         "unique_traders": 1978
       },
-      "age_days": 0.26,
+      "age_days": 0.265,
       "score": 25.9,
       "score_parts": {
         "liquidity": 0.0,
@@ -4224,7 +4224,7 @@
         "sellers": 1362,
         "unique_traders": 2841
       },
-      "age_days": 12.853,
+      "age_days": 12.858,
       "score": 84.6,
       "score_parts": {
         "liquidity": 26.6,
@@ -4251,7 +4251,7 @@
         "sellers": 2797,
         "unique_traders": 3980
       },
-      "age_days": 217.531,
+      "age_days": 217.536,
       "score": 91.7,
       "score_parts": {
         "liquidity": 31.9,
@@ -4278,7 +4278,7 @@
         "sellers": 12,
         "unique_traders": 1952
       },
-      "age_days": 0.772,
+      "age_days": 0.777,
       "score": 27.1,
       "score_parts": {
         "liquidity": 0.0,
@@ -4305,7 +4305,7 @@
         "sellers": 26,
         "unique_traders": 1960
       },
-      "age_days": 0.78,
+      "age_days": 0.785,
       "score": 57.2,
       "score_parts": {
         "liquidity": 31.4,
@@ -4332,7 +4332,7 @@
         "sellers": 5520,
         "unique_traders": 5692
       },
-      "age_days": 0.664,
+      "age_days": 0.669,
       "score": 15.7,
       "score_parts": {
         "liquidity": 2.0,
@@ -4359,7 +4359,7 @@
         "sellers": 5,
         "unique_traders": 12
       },
-      "age_days": 230.781,
+      "age_days": 230.786,
       "score": 38.0,
       "score_parts": {
         "liquidity": 0.0,
@@ -4386,7 +4386,7 @@
         "sellers": 2333,
         "unique_traders": 2361
       },
-      "age_days": 0.244,
+      "age_days": 0.249,
       "score": 18.5,
       "score_parts": {
         "liquidity": 1.6,
@@ -4413,7 +4413,7 @@
         "sellers": 11,
         "unique_traders": 2012
       },
-      "age_days": 1.034,
+      "age_days": 1.039,
       "score": 28.8,
       "score_parts": {
         "liquidity": 0.0,
@@ -4440,7 +4440,7 @@
         "sellers": 16,
         "unique_traders": 2022
       },
-      "age_days": 0.356,
+      "age_days": 0.36,
       "score": 23.1,
       "score_parts": {
         "liquidity": 0.0,
@@ -4467,7 +4467,7 @@
         "sellers": 2753,
         "unique_traders": 2791
       },
-      "age_days": 1.046,
+      "age_days": 1.051,
       "score": 24.4,
       "score_parts": {
         "liquidity": 1.6,
@@ -4494,7 +4494,7 @@
         "sellers": 1365,
         "unique_traders": 2181
       },
-      "age_days": 0.399,
+      "age_days": 0.404,
       "score": 16.5,
       "score_parts": {
         "liquidity": 3.2,
@@ -4521,7 +4521,7 @@
         "sellers": 807,
         "unique_traders": 1285
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 78.1,
       "score_parts": {
         "liquidity": 37.9,
@@ -4548,7 +4548,7 @@
         "sellers": 2845,
         "unique_traders": 2900
       },
-      "age_days": 0.306,
+      "age_days": 0.311,
       "score": 18.4,
       "score_parts": {
         "liquidity": 1.6,
@@ -4575,7 +4575,7 @@
         "sellers": 26,
         "unique_traders": 1975
       },
-      "age_days": 0.132,
+      "age_days": 0.137,
       "score": 55.9,
       "score_parts": {
         "liquidity": 30.1,
@@ -4602,7 +4602,7 @@
         "sellers": 3318,
         "unique_traders": 4296
       },
-      "age_days": 0.613,
+      "age_days": 0.618,
       "score": 13.8,
       "score_parts": {
         "liquidity": 2.2,
@@ -4629,7 +4629,7 @@
         "sellers": 7720,
         "unique_traders": 7799
       },
-      "age_days": 0.928,
+      "age_days": 0.933,
       "score": 18.8,
       "score_parts": {
         "liquidity": 2.9,
@@ -4656,7 +4656,7 @@
         "sellers": 151,
         "unique_traders": 2161
       },
-      "age_days": 0.877,
+      "age_days": 0.882,
       "score": 24.1,
       "score_parts": {
         "liquidity": 0.0,
@@ -4683,7 +4683,7 @@
         "sellers": 999,
         "unique_traders": 1083
       },
-      "age_days": 0.479,
+      "age_days": 0.484,
       "score": 19.3,
       "score_parts": {
         "liquidity": 1.8,
@@ -4710,7 +4710,7 @@
         "sellers": 4377,
         "unique_traders": 7085
       },
-      "age_days": 217.531,
+      "age_days": 217.535,
       "score": 78.1,
       "score_parts": {
         "liquidity": 25.2,
@@ -4737,7 +4737,7 @@
         "sellers": 863,
         "unique_traders": 1875
       },
-      "age_days": 3.145,
+      "age_days": 3.15,
       "score": 80.1,
       "score_parts": {
         "liquidity": 26.4,
@@ -4764,7 +4764,7 @@
         "sellers": 2745,
         "unique_traders": 2796
       },
-      "age_days": 0.522,
+      "age_days": 0.527,
       "score": 18.5,
       "score_parts": {
         "liquidity": 1.7,
@@ -4791,7 +4791,7 @@
         "sellers": 24,
         "unique_traders": 2884
       },
-      "age_days": 0.129,
+      "age_days": 0.134,
       "score": 56.1,
       "score_parts": {
         "liquidity": 29.6,
@@ -4818,7 +4818,7 @@
         "sellers": 2804,
         "unique_traders": 4295
       },
-      "age_days": 4.627,
+      "age_days": 4.631,
       "score": 34.3,
       "score_parts": {
         "liquidity": 1.4,
@@ -4845,7 +4845,7 @@
         "sellers": 161,
         "unique_traders": 2172
       },
-      "age_days": 0.564,
+      "age_days": 0.568,
       "score": 13.8,
       "score_parts": {
         "liquidity": 0.0,
@@ -4872,7 +4872,7 @@
         "sellers": 25,
         "unique_traders": 1982
       },
-      "age_days": 0.501,
+      "age_days": 0.505,
       "score": 26.1,
       "score_parts": {
         "liquidity": 0.0,
@@ -4899,7 +4899,7 @@
         "sellers": 897,
         "unique_traders": 956
       },
-      "age_days": 0.447,
+      "age_days": 0.452,
       "score": 15.8,
       "score_parts": {
         "liquidity": 1.8,
@@ -4926,7 +4926,7 @@
         "sellers": 3235,
         "unique_traders": 5000
       },
-      "age_days": 203.896,
+      "age_days": 203.901,
       "score": 48.3,
       "score_parts": {
         "liquidity": 9.1,
@@ -4953,7 +4953,7 @@
         "sellers": 6131,
         "unique_traders": 6172
       },
-      "age_days": 0.737,
+      "age_days": 0.742,
       "score": 16.1,
       "score_parts": {
         "liquidity": 2.2,
@@ -4980,7 +4980,7 @@
         "sellers": 673,
         "unique_traders": 708
       },
-      "age_days": 0.119,
+      "age_days": 0.124,
       "score": 19.0,
       "score_parts": {
         "liquidity": 1.5,
@@ -5007,7 +5007,7 @@
         "sellers": 4143,
         "unique_traders": 4266
       },
-      "age_days": 0.976,
+      "age_days": 0.981,
       "score": 25.2,
       "score_parts": {
         "liquidity": 1.4,
@@ -5034,7 +5034,7 @@
         "sellers": 1589,
         "unique_traders": 2471
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 86.7,
       "score_parts": {
         "liquidity": 27.1,
@@ -5061,7 +5061,7 @@
         "sellers": 1026,
         "unique_traders": 1109
       },
-      "age_days": 0.681,
+      "age_days": 0.686,
       "score": 19.3,
       "score_parts": {
         "liquidity": 1.7,
@@ -5088,7 +5088,7 @@
         "sellers": 2148,
         "unique_traders": 3664
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 81.5,
       "score_parts": {
         "liquidity": 22.7,
@@ -5115,7 +5115,7 @@
         "sellers": 3155,
         "unique_traders": 5506
       },
-      "age_days": 217.532,
+      "age_days": 217.537,
       "score": 87.1,
       "score_parts": {
         "liquidity": 27.2,
@@ -5142,7 +5142,7 @@
         "sellers": 499,
         "unique_traders": 827
       },
-      "age_days": 394.212,
+      "age_days": 394.217,
       "score": 63.4,
       "score_parts": {
         "liquidity": 23.7,
@@ -5169,7 +5169,7 @@
         "sellers": 11,
         "unique_traders": 1971
       },
-      "age_days": 0.804,
+      "age_days": 0.809,
       "score": 23.5,
       "score_parts": {
         "liquidity": 0.0,
@@ -5196,7 +5196,7 @@
         "sellers": 281,
         "unique_traders": 519
       },
-      "age_days": 0.44,
+      "age_days": 0.444,
       "score": 16.5,
       "score_parts": {
         "liquidity": 0.0,
@@ -5223,7 +5223,7 @@
         "sellers": 170,
         "unique_traders": 2178
       },
-      "age_days": 0.113,
+      "age_days": 0.118,
       "score": 25.3,
       "score_parts": {
         "liquidity": 0.0,
@@ -5250,7 +5250,7 @@
         "sellers": 1,
         "unique_traders": 1
       },
-      "age_days": 332.787,
+      "age_days": 332.791,
       "score": 33.7,
       "score_parts": {
         "liquidity": 0.0,
@@ -5277,7 +5277,7 @@
         "sellers": 829,
         "unique_traders": 3110
       },
-      "age_days": 0.655,
+      "age_days": 0.659,
       "score": 74.4,
       "score_parts": {
         "liquidity": 40.0,
@@ -5304,7 +5304,7 @@
         "sellers": 3888,
         "unique_traders": 7204
       },
-      "age_days": 119.916,
+      "age_days": 119.921,
       "score": 66.4,
       "score_parts": {
         "liquidity": 19.4,
@@ -5331,7 +5331,7 @@
         "sellers": 15,
         "unique_traders": 2024
       },
-      "age_days": 0.717,
+      "age_days": 0.722,
       "score": 23.6,
       "score_parts": {
         "liquidity": 0.0,
@@ -5358,7 +5358,7 @@
         "sellers": 13,
         "unique_traders": 2021
       },
-      "age_days": 0.145,
+      "age_days": 0.15,
       "score": 23.2,
       "score_parts": {
         "liquidity": 0.0,
@@ -5385,7 +5385,7 @@
         "sellers": 3229,
         "unique_traders": 5680
       },
-      "age_days": 1247.923,
+      "age_days": 1247.927,
       "score": 85.7,
       "score_parts": {
         "liquidity": 26.2,
@@ -5412,7 +5412,7 @@
         "sellers": 3469,
         "unique_traders": 4049
       },
-      "age_days": 0.348,
+      "age_days": 0.353,
       "score": 33.3,
       "score_parts": {
         "liquidity": 13.6,
@@ -5439,7 +5439,7 @@
         "sellers": 165,
         "unique_traders": 2167
       },
-      "age_days": 0.12,
+      "age_days": 0.124,
       "score": 25.6,
       "score_parts": {
         "liquidity": 0.0,
@@ -5466,7 +5466,7 @@
         "sellers": 3451,
         "unique_traders": 6225
       },
-      "age_days": 2.702,
+      "age_days": 2.706,
       "score": 34.0,
       "score_parts": {
         "liquidity": 0.0,
@@ -5493,7 +5493,7 @@
         "sellers": 1940,
         "unique_traders": 2566
       },
-      "age_days": 5.535,
+      "age_days": 5.54,
       "score": 67.3,
       "score_parts": {
         "liquidity": 18.0,
@@ -5520,7 +5520,7 @@
         "sellers": 2336,
         "unique_traders": 2370
       },
-      "age_days": 0.706,
+      "age_days": 0.711,
       "score": 19.5,
       "score_parts": {
         "liquidity": 1.6,
@@ -5547,7 +5547,7 @@
         "sellers": 444,
         "unique_traders": 742
       },
-      "age_days": 199.899,
+      "age_days": 199.904,
       "score": 80.8,
       "score_parts": {
         "liquidity": 21.2,
@@ -5574,7 +5574,7 @@
         "sellers": 1442,
         "unique_traders": 2836
       },
-      "age_days": 0.137,
+      "age_days": 0.142,
       "score": 26.9,
       "score_parts": {
         "liquidity": 0.0,
@@ -5601,7 +5601,7 @@
         "sellers": 3682,
         "unique_traders": 4650
       },
-      "age_days": 0.53,
+      "age_days": 0.534,
       "score": 16.7,
       "score_parts": {
         "liquidity": 2.2,
@@ -5628,7 +5628,7 @@
         "sellers": 158,
         "unique_traders": 2168
       },
-      "age_days": 0.246,
+      "age_days": 0.251,
       "score": 24.1,
       "score_parts": {
         "liquidity": 0.0,
@@ -5655,7 +5655,7 @@
         "sellers": 164,
         "unique_traders": 2082
       },
-      "age_days": 0.516,
+      "age_days": 0.521,
       "score": 38.1,
       "score_parts": {
         "liquidity": 14.3,
@@ -5682,7 +5682,7 @@
         "sellers": 4241,
         "unique_traders": 6154
       },
-      "age_days": 323.082,
+      "age_days": 323.087,
       "score": 61.2,
       "score_parts": {
         "liquidity": 21.2,
@@ -5709,7 +5709,7 @@
         "sellers": 145,
         "unique_traders": 2155
       },
-      "age_days": 0.386,
+      "age_days": 0.39,
       "score": 25.1,
       "score_parts": {
         "liquidity": 0.0,
@@ -5736,7 +5736,7 @@
         "sellers": 3764,
         "unique_traders": 5158
       },
-      "age_days": 57.213,
+      "age_days": 57.217,
       "score": 60.3,
       "score_parts": {
         "liquidity": 17.7,
@@ -5763,7 +5763,7 @@
         "sellers": 5793,
         "unique_traders": 12081
       },
-      "age_days": 195.934,
+      "age_days": 195.939,
       "score": 73.9,
       "score_parts": {
         "liquidity": 35.5,
@@ -5790,7 +5790,7 @@
         "sellers": 144,
         "unique_traders": 2157
       },
-      "age_days": 0.913,
+      "age_days": 0.918,
       "score": 23.8,
       "score_parts": {
         "liquidity": 0.0,
@@ -5817,7 +5817,7 @@
         "sellers": 2720,
         "unique_traders": 3539
       },
-      "age_days": 217.531,
+      "age_days": 217.536,
       "score": 79.0,
       "score_parts": {
         "liquidity": 25.0,
@@ -5844,7 +5844,7 @@
         "sellers": 28,
         "unique_traders": 1993
       },
-      "age_days": 0.087,
+      "age_days": 0.092,
       "score": 55.6,
       "score_parts": {
         "liquidity": 29.7,
@@ -5871,7 +5871,7 @@
         "sellers": 12,
         "unique_traders": 1997
       },
-      "age_days": 0.388,
+      "age_days": 0.393,
       "score": 26.8,
       "score_parts": {
         "liquidity": 0.0,
@@ -5898,7 +5898,7 @@
         "sellers": 5807,
         "unique_traders": 5870
       },
-      "age_days": 0.846,
+      "age_days": 0.851,
       "score": 16.3,
       "score_parts": {
         "liquidity": 2.1,
@@ -5925,7 +5925,7 @@
         "sellers": 2834,
         "unique_traders": 2897
       },
-      "age_days": 0.865,
+      "age_days": 0.87,
       "score": 18.0,
       "score_parts": {
         "liquidity": 1.5,
@@ -5952,7 +5952,7 @@
         "sellers": 23,
         "unique_traders": 1976
       },
-      "age_days": 0.578,
+      "age_days": 0.583,
       "score": 25.6,
       "score_parts": {
         "liquidity": 0.0,
@@ -5979,7 +5979,7 @@
         "sellers": 2210,
         "unique_traders": 3977
       },
-      "age_days": 215.985,
+      "age_days": 215.99,
       "score": 78.2,
       "score_parts": {
         "liquidity": 18.4,
@@ -6006,7 +6006,7 @@
         "sellers": 2307,
         "unique_traders": 2338
       },
-      "age_days": 0.283,
+      "age_days": 0.288,
       "score": 19.5,
       "score_parts": {
         "liquidity": 1.6,
@@ -6033,7 +6033,7 @@
         "sellers": 166,
         "unique_traders": 2177
       },
-      "age_days": 0.363,
+      "age_days": 0.368,
       "score": 14.2,
       "score_parts": {
         "liquidity": 0.0,
@@ -6060,7 +6060,7 @@
         "sellers": 251,
         "unique_traders": 263
       },
-      "age_days": 0.555,
+      "age_days": 0.559,
       "score": 85.2,
       "score_parts": {
         "liquidity": 38.9,
@@ -6087,7 +6087,7 @@
         "sellers": 3611,
         "unique_traders": 4869
       },
-      "age_days": 57.418,
+      "age_days": 57.423,
       "score": 61.9,
       "score_parts": {
         "liquidity": 24.2,
@@ -6114,7 +6114,7 @@
         "sellers": 188,
         "unique_traders": 2166
       },
-      "age_days": 0.927,
+      "age_days": 0.932,
       "score": 23.8,
       "score_parts": {
         "liquidity": 0.0,
@@ -6141,7 +6141,7 @@
         "sellers": 2362,
         "unique_traders": 2407
       },
-      "age_days": 0.745,
+      "age_days": 0.75,
       "score": 19.5,
       "score_parts": {
         "liquidity": 1.7,
@@ -6168,7 +6168,7 @@
         "sellers": 142,
         "unique_traders": 2146
       },
-      "age_days": 0.342,
+      "age_days": 0.347,
       "score": 18.1,
       "score_parts": {
         "liquidity": 0.0,
@@ -6195,7 +6195,7 @@
         "sellers": 721,
         "unique_traders": 1368
       },
-      "age_days": 1247.925,
+      "age_days": 1247.929,
       "score": 90.6,
       "score_parts": {
         "liquidity": 31.1,
@@ -6222,7 +6222,7 @@
         "sellers": 279,
         "unique_traders": 438
       },
-      "age_days": 756.589,
+      "age_days": 756.594,
       "score": 90.1,
       "score_parts": {
         "liquidity": 40.0,
@@ -6249,7 +6249,7 @@
         "sellers": 25,
         "unique_traders": 2897
       },
-      "age_days": 0.3,
+      "age_days": 0.305,
       "score": 26.2,
       "score_parts": {
         "liquidity": 0.0,
@@ -6276,7 +6276,7 @@
         "sellers": 167,
         "unique_traders": 2177
       },
-      "age_days": 0.416,
+      "age_days": 0.421,
       "score": 24.3,
       "score_parts": {
         "liquidity": 0.0,
@@ -6303,7 +6303,7 @@
         "sellers": 3058,
         "unique_traders": 3642
       },
-      "age_days": 0.846,
+      "age_days": 0.851,
       "score": 17.2,
       "score_parts": {
         "liquidity": 2.3,
@@ -6330,7 +6330,7 @@
         "sellers": 138,
         "unique_traders": 2140
       },
-      "age_days": 0.632,
+      "age_days": 0.636,
       "score": 13.8,
       "score_parts": {
         "liquidity": 0.0,
@@ -6357,7 +6357,7 @@
         "sellers": 1336,
         "unique_traders": 1377
       },
-      "age_days": 0.312,
+      "age_days": 0.316,
       "score": 19.2,
       "score_parts": {
         "liquidity": 1.7,
@@ -6374,22 +6374,22 @@
       "address": "JDr2NLW1FArFFxUGpz39xiz7mfWiVqZd8zgxWD4gHEry",
       "dex": "raydium",
       "created_at": "2026-11-07T15:59:16Z",
-      "price_usd": 0.00019037777954541133,
-      "reserve_usd": 36973.2403,
-      "fdv_usd": 161823.741556987,
-      "vol_24h": 62871.2447944721,
-      "chg_24h": 3.27,
+      "price_usd": 0.00018855909577302502,
+      "reserve_usd": 37604.7058,
+      "fdv_usd": 160274.496332585,
+      "vol_24h": 63201.9148305477,
+      "chg_24h": 0.923,
       "tx_24h": {
-        "buys": 3861,
-        "sells": 1361,
-        "buyers": 3752,
-        "sellers": 1265,
-        "unique_traders": 4497
+        "buys": 3866,
+        "sells": 1362,
+        "buyers": 3755,
+        "sellers": 1266,
+        "unique_traders": 4500
       },
-      "age_days": 26.866,
-      "score": 71.7,
+      "age_days": 26.871,
+      "score": 71.8,
       "score_parts": {
-        "liquidity": 20.9,
+        "liquidity": 21.0,
         "turnover": 20.0,
         "trade_balance": 7.8,
         "age": 13.0,
@@ -6401,26 +6401,26 @@
       "address": "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
       "dex": "pumpswap",
       "created_at": "2026-10-09T04:48:07Z",
-      "price_usd": 0.0010539773928487674,
-      "reserve_usd": 115371.8429,
-      "fdv_usd": 1046411.30661447,
-      "vol_24h": 2633571.86927399,
-      "chg_24h": -25.851,
+      "price_usd": 0.0011096921745781024,
+      "reserve_usd": 117953.5002,
+      "fdv_usd": 1067061.67721981,
+      "vol_24h": 2629852.52295236,
+      "chg_24h": -23.968,
       "tx_24h": {
-        "buys": 24245,
-        "sells": 19890,
-        "buyers": 6631,
-        "sellers": 6425,
-        "unique_traders": 9284
+        "buys": 24186,
+        "sells": 19896,
+        "buyers": 6616,
+        "sellers": 6422,
+        "unique_traders": 9267
       },
-      "age_days": 56.332,
-      "score": 66.3,
+      "age_days": 56.337,
+      "score": 67.4,
       "score_parts": {
-        "liquidity": 27.5,
-        "turnover": 2.9,
+        "liquidity": 27.6,
+        "turnover": 3.6,
         "trade_balance": 13.5,
         "age": 15.0,
-        "price": 7.4
+        "price": 7.6
       }
     },
     {
@@ -6428,26 +6428,26 @@
       "address": "6qUUCwD9fyRafora8XVmdApQBxCkbUiZTMkcYD47rWsS",
       "dex": "pumpswap",
       "created_at": "2026-10-08T02:44:04Z",
-      "price_usd": 0.000300807423289087,
-      "reserve_usd": 63170.0562,
-      "fdv_usd": 282319.009449276,
-      "vol_24h": 1527381.96941261,
-      "chg_24h": -13.322,
+      "price_usd": 0.0002872346710541334,
+      "reserve_usd": 61609.1173,
+      "fdv_usd": 279255.002731481,
+      "vol_24h": 1523590.17971842,
+      "chg_24h": -15.175,
       "tx_24h": {
-        "buys": 13274,
-        "sells": 10640,
-        "buyers": 3685,
-        "sellers": 3570,
-        "unique_traders": 4806
+        "buys": 13221,
+        "sells": 10575,
+        "buyers": 3666,
+        "sellers": 3560,
+        "unique_traders": 4786
       },
-      "age_days": 57.418,
-      "score": 62.1,
+      "age_days": 57.423,
+      "score": 61.0,
       "score_parts": {
-        "liquidity": 24.0,
-        "turnover": 1.1,
+        "liquidity": 23.9,
+        "turnover": 0.4,
         "trade_balance": 13.3,
         "age": 15.0,
-        "price": 8.7
+        "price": 8.5
       }
     },
     {
@@ -6455,22 +6455,22 @@
       "address": "HcnmUwDt3bFLAQSyBbkaw7rN72KGH1pd6UnjxYjGiqjN",
       "dex": "pumpswap",
       "created_at": "2026-12-03T20:12:33Z",
-      "price_usd": 0.001567413578552835,
-      "reserve_usd": 90728.2793,
-      "fdv_usd": 1545196.54356048,
-      "vol_24h": 3000358.84571081,
-      "chg_24h": 477.548,
+      "price_usd": 0.0016710867328323237,
+      "reserve_usd": 93198.8073,
+      "fdv_usd": 1607299.3012732,
+      "vol_24h": 3011259.67981379,
+      "chg_24h": 500.76,
       "tx_24h": {
-        "buys": 149751,
-        "sells": 50204,
-        "buyers": 13955,
-        "sellers": 6374,
-        "unique_traders": 13998
+        "buys": 151391,
+        "sells": 50565,
+        "buyers": 13959,
+        "sellers": 6403,
+        "unique_traders": 14002
       },
-      "age_days": 0.69,
-      "score": 46.6,
+      "age_days": 0.695,
+      "score": 46.8,
       "score_parts": {
-        "liquidity": 26.1,
+        "liquidity": 26.3,
         "turnover": 0.0,
         "trade_balance": 7.5,
         "age": 3.0,
@@ -6482,19 +6482,19 @@
       "address": "DjbLtX1HRGZZrJgJ7CwTX6SN3D7tBLiytkGwomBUwTVB",
       "dex": "pumpswap",
       "created_at": "2026-11-19T20:53:29Z",
-      "price_usd": 0.0004979104134198803,
-      "reserve_usd": 80374.2672,
-      "fdv_usd": 487740.566804492,
-      "vol_24h": 288140.650632498,
-      "chg_24h": 57.318,
+      "price_usd": 0.0005025638943203781,
+      "reserve_usd": 80868.2036,
+      "fdv_usd": 495799.609787545,
+      "vol_24h": 289430.722514492,
+      "chg_24h": 60.533,
       "tx_24h": {
-        "buys": 2710,
-        "sells": 2937,
-        "buyers": 827,
-        "sellers": 890,
-        "unique_traders": 1244
+        "buys": 2716,
+        "sells": 2951,
+        "buyers": 829,
+        "sellers": 892,
+        "unique_traders": 1247
       },
-      "age_days": 14.662,
+      "age_days": 14.667,
       "score": 82.8,
       "score_parts": {
         "liquidity": 25.4,
@@ -6509,51 +6509,24 @@
       "address": "4TKzNPcoy1mJDvEfGEemWJDS3bffyFBps8qANxprs8bo",
       "dex": "pumpswap",
       "created_at": "2026-12-03T17:37:11Z",
-      "price_usd": 0.00015075108842397777,
-      "reserve_usd": 27476.8243,
-      "fdv_usd": 150569.317591948,
-      "vol_24h": 630839.720839015,
-      "chg_24h": 531.823,
+      "price_usd": 0.00015320329226711343,
+      "reserve_usd": 26956.7987,
+      "fdv_usd": 145134.256799912,
+      "vol_24h": 632807.74234004,
+      "chg_24h": 509.016,
       "tx_24h": {
-        "buys": 9445,
-        "sells": 5323,
-        "buyers": 3458,
-        "sellers": 2190,
-        "unique_traders": 3751
+        "buys": 9483,
+        "sells": 5339,
+        "buyers": 3474,
+        "sellers": 2194,
+        "unique_traders": 3767
       },
-      "age_days": 0.798,
-      "score": 45.7,
+      "age_days": 0.803,
+      "score": 44.9,
       "score_parts": {
-        "liquidity": 19.2,
-        "turnover": 2.7,
+        "liquidity": 19.1,
+        "turnover": 2.0,
         "trade_balance": 10.8,
-        "age": 3.0,
-        "price": 10.0
-      }
-    },
-    {
-      "name": "OPCAT / WBTC",
-      "address": "8P3j8nWHiiHN1dNM1fj4qEzET9WbjXDHDgN6z6qnWvEP",
-      "dex": "pumpswap",
-      "created_at": "2026-12-03T21:20:16Z",
-      "price_usd": 0.00015834998923339936,
-      "reserve_usd": 36441.5065,
-      "fdv_usd": 158349.9892,
-      "vol_24h": 1965955.0263505,
-      "chg_24h": 310.228,
-      "tx_24h": {
-        "buys": 21314,
-        "sells": 18006,
-        "buyers": 5357,
-        "sellers": 4684,
-        "unique_traders": 5910
-      },
-      "age_days": 0.643,
-      "score": 47.6,
-      "score_parts": {
-        "liquidity": 20.8,
-        "turnover": 0.0,
-        "trade_balance": 13.7,
         "age": 3.0,
         "price": 10.0
       }
@@ -6563,19 +6536,19 @@
       "address": "uGJxymSRLaYrFMk2PKM4x9Q2oCFmYt3cKaQDvtcjwBU",
       "dex": "pumpswap",
       "created_at": "2026-12-02T07:46:35Z",
-      "price_usd": 0.0002207076373588677,
-      "reserve_usd": 41405.7917,
-      "fdv_usd": 212435.477818559,
-      "vol_24h": 347592.50118327,
-      "chg_24h": 41.145,
+      "price_usd": 0.0002196659552600145,
+      "reserve_usd": 41589.7416,
+      "fdv_usd": 210967.249491061,
+      "vol_24h": 347846.58553494,
+      "chg_24h": 45.536,
       "tx_24h": {
-        "buys": 3653,
-        "sells": 3571,
-        "buyers": 1179,
-        "sellers": 1489,
-        "unique_traders": 1987
+        "buys": 3648,
+        "sells": 3565,
+        "buyers": 1178,
+        "sellers": 1479,
+        "unique_traders": 1977
       },
-      "age_days": 2.208,
+      "age_days": 2.213,
       "score": 75.4,
       "score_parts": {
         "liquidity": 21.6,
@@ -6590,19 +6563,19 @@
       "address": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
       "dex": "meteora",
       "created_at": "2025-01-18T06:53:58Z",
-      "price_usd": 0.8297503164889298,
-      "reserve_usd": 3404372.7899,
-      "fdv_usd": 829749249.544053,
-      "vol_24h": 4485705.52883517,
-      "chg_24h": 9.796,
+      "price_usd": 0.8230667648331635,
+      "reserve_usd": 3381566.4154,
+      "fdv_usd": 823065706.438272,
+      "vol_24h": 4475647.57624662,
+      "chg_24h": 9.485,
       "tx_24h": {
-        "buys": 6461,
-        "sells": 6568,
+        "buys": 6443,
+        "sells": 6559,
         "buyers": 278,
-        "sellers": 292,
+        "sellers": 291,
         "unique_traders": 481
       },
-      "age_days": 685.245,
+      "age_days": 685.25,
       "score": 99.9,
       "score_parts": {
         "liquidity": 40.0,
@@ -6613,23 +6586,50 @@
       }
     },
     {
+      "name": "Jordglob / SOL",
+      "address": "EsghL3sRhB8GjgjPV2Jv5hfmYjY5VskBR6s9Kf1pkLmR",
+      "dex": "pumpswap",
+      "created_at": "2026-12-04T01:05:27Z",
+      "price_usd": 7.06092767118329e-05,
+      "reserve_usd": 21054.4918,
+      "fdv_usd": 70131.8687499299,
+      "vol_24h": 3488751.1655953,
+      "chg_24h": 138.756,
+      "tx_24h": {
+        "buys": 64516,
+        "sells": 35666,
+        "buyers": 10486,
+        "sellers": 8397,
+        "unique_traders": 11586
+      },
+      "age_days": 0.492,
+      "score": 41.3,
+      "score_parts": {
+        "liquidity": 17.6,
+        "turnover": 0.0,
+        "trade_balance": 10.7,
+        "age": 3.0,
+        "price": 10.0
+      }
+    },
+    {
       "name": "STONK / SOL",
       "address": "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
       "dex": "meteora",
       "created_at": "2026-08-12T10:51:40Z",
-      "price_usd": 0.05463347770588968,
-      "reserve_usd": 578642.8568,
-      "fdv_usd": 41613129.8997217,
-      "vol_24h": 2937551.94048252,
-      "chg_24h": -0.1,
+      "price_usd": 0.05505182379563823,
+      "reserve_usd": 575889.8526,
+      "fdv_usd": 41687399.7945071,
+      "vol_24h": 2931798.70137455,
+      "chg_24h": 1.358,
       "tx_24h": {
-        "buys": 19388,
-        "sells": 16658,
-        "buyers": 5523,
-        "sellers": 5070,
-        "unique_traders": 7304
+        "buys": 19328,
+        "sells": 16662,
+        "buyers": 5511,
+        "sellers": 5064,
+        "unique_traders": 7290
       },
-      "age_days": 114.08,
+      "age_days": 114.085,
       "score": 95.7,
       "score_parts": {
         "liquidity": 36.8,
@@ -6640,53 +6640,26 @@
       }
     },
     {
-      "name": "Jordglob / SOL",
-      "address": "EsghL3sRhB8GjgjPV2Jv5hfmYjY5VskBR6s9Kf1pkLmR",
-      "dex": "pumpswap",
-      "created_at": "2026-12-04T01:05:27Z",
-      "price_usd": 6.671901633886404e-05,
-      "reserve_usd": 20359.5152,
-      "fdv_usd": 65174.0480199348,
-      "vol_24h": 3486496.99345206,
-      "chg_24h": 121.878,
-      "tx_24h": {
-        "buys": 64474,
-        "sells": 35639,
-        "buyers": 10469,
-        "sellers": 8390,
-        "unique_traders": 11566
-      },
-      "age_days": 0.487,
-      "score": 41.1,
-      "score_parts": {
-        "liquidity": 17.5,
-        "turnover": 0.0,
-        "trade_balance": 10.7,
-        "age": 3.0,
-        "price": 10.0
-      }
-    },
-    {
       "name": "q/acc / SOL",
       "address": "2EMkvytHzY1ixK3A2WFqzpQQjPVz9CV8EwbpixoYADiW",
       "dex": "pumpswap",
       "created_at": "2026-12-03T07:40:25Z",
-      "price_usd": 2.8401461577472232e-05,
-      "reserve_usd": 12083.6491,
-      "fdv_usd": 28401.46158,
-      "vol_24h": 699970.896889703,
-      "chg_24h": -88.208,
+      "price_usd": 2.6829896594341434e-05,
+      "reserve_usd": 11698.9717,
+      "fdv_usd": 26829.89659,
+      "vol_24h": 694942.939852959,
+      "chg_24h": -88.488,
       "tx_24h": {
-        "buys": 9390,
-        "sells": 7649,
-        "buyers": 2200,
-        "sellers": 2464,
-        "unique_traders": 3007
+        "buys": 9354,
+        "sells": 7607,
+        "buyers": 2184,
+        "sellers": 2448,
+        "unique_traders": 2988
       },
-      "age_days": 1.213,
-      "score": 36.9,
+      "age_days": 1.217,
+      "score": 36.7,
       "score_parts": {
-        "liquidity": 14.4,
+        "liquidity": 14.2,
         "turnover": 0.0,
         "trade_balance": 13.5,
         "age": 9.0,
@@ -6698,22 +6671,22 @@
       "address": "Eq9tFRMHQ2y7pu9Cp1J8WfQMtQWxCm6KqG3E8XqHAxUg",
       "dex": "meteora",
       "created_at": "2026-01-15T17:21:27Z",
-      "price_usd": 0.03559843163307255,
-      "reserve_usd": 94940.3164,
-      "fdv_usd": 1188713.99242015,
-      "vol_24h": 5980873.51337844,
-      "chg_24h": 6.426,
+      "price_usd": 0.035223749592045654,
+      "reserve_usd": 99215.8989,
+      "fdv_usd": 1163477.20026655,
+      "vol_24h": 5986314.74217956,
+      "chg_24h": 1.579,
       "tx_24h": {
-        "buys": 35432,
-        "sells": 35380,
-        "buyers": 7596,
-        "sellers": 7132,
+        "buys": 35433,
+        "sells": 35391,
+        "buyers": 7597,
+        "sellers": 7134,
         "unique_traders": 8988
       },
-      "age_days": 322.809,
-      "score": 66.4,
+      "age_days": 322.814,
+      "score": 66.6,
       "score_parts": {
-        "liquidity": 26.4,
+        "liquidity": 26.6,
         "turnover": 0.0,
         "trade_balance": 15.0,
         "age": 15.0,
@@ -6725,19 +6698,19 @@
       "address": "FnzKY6x7entQ1eR3D225dQyT7ybfka4PskBMQhb8L3CC",
       "dex": "pumpswap",
       "created_at": "2026-06-16T21:05:48Z",
-      "price_usd": 0.017471152321459592,
-      "reserve_usd": 717770.6794,
-      "fdv_usd": 17512263.1979229,
-      "vol_24h": 1288712.64956534,
-      "chg_24h": 12.8,
+      "price_usd": 0.017338365040839607,
+      "reserve_usd": 717052.3718,
+      "fdv_usd": 17474870.6236345,
+      "vol_24h": 1288344.33811662,
+      "chg_24h": 12.769,
       "tx_24h": {
-        "buys": 4245,
-        "sells": 4067,
-        "buyers": 1158,
+        "buys": 4237,
+        "sells": 4066,
+        "buyers": 1156,
         "sellers": 1042,
-        "unique_traders": 1600
+        "unique_traders": 1598
       },
-      "age_days": 170.653,
+      "age_days": 170.658,
       "score": 97.8,
       "score_parts": {
         "liquidity": 38.1,
@@ -6748,26 +6721,53 @@
       }
     },
     {
+      "name": "OPCAT / WBTC",
+      "address": "8P3j8nWHiiHN1dNM1fj4qEzET9WbjXDHDgN6z6qnWvEP",
+      "dex": "pumpswap",
+      "created_at": "2026-12-03T21:20:16Z",
+      "price_usd": 0.00014765895661961523,
+      "reserve_usd": 35553.6265,
+      "fdv_usd": 146368.3625,
+      "vol_24h": 1967576.20054363,
+      "chg_24h": 279.188,
+      "tx_24h": {
+        "buys": 21335,
+        "sells": 18022,
+        "buyers": 5361,
+        "sellers": 4689,
+        "unique_traders": 5914
+      },
+      "age_days": 0.648,
+      "score": 47.4,
+      "score_parts": {
+        "liquidity": 20.7,
+        "turnover": 0.0,
+        "trade_balance": 13.7,
+        "age": 3.0,
+        "price": 10.0
+      }
+    },
+    {
       "name": "JOB / SOL",
       "address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
       "dex": "pumpswap",
       "created_at": "2026-10-27T19:13:28Z",
-      "price_usd": 0.005999595557082564,
-      "reserve_usd": 274437.7057,
-      "fdv_usd": 5842190.51132242,
-      "vol_24h": 1602068.50030028,
-      "chg_24h": 10.878,
+      "price_usd": 0.006039632787620133,
+      "reserve_usd": 276395.6044,
+      "fdv_usd": 5922627.91895239,
+      "vol_24h": 1595592.84469288,
+      "chg_24h": 13.861,
       "tx_24h": {
-        "buys": 10709,
+        "buys": 10740,
         "sells": 9744,
-        "buyers": 598,
+        "buyers": 597,
         "sellers": 664,
-        "unique_traders": 825
+        "unique_traders": 823
       },
-      "age_days": 37.731,
+      "age_days": 37.736,
       "score": 91.8,
       "score_parts": {
-        "liquidity": 32.5,
+        "liquidity": 32.6,
         "turnover": 20.0,
         "trade_balance": 14.3,
         "age": 15.0,
@@ -6779,22 +6779,22 @@
       "address": "3xwCGDWimy9xYBiWBbjwfhsSMsVbVdGMFeapBBbve391",
       "dex": "raydium",
       "created_at": "2026-12-01T23:17:45Z",
-      "price_usd": 0.016738000279299007,
-      "reserve_usd": 73744.8576,
-      "fdv_usd": 358577.98641,
-      "vol_24h": 478824.673789493,
-      "chg_24h": 27.537,
+      "price_usd": 0.01636627642434032,
+      "reserve_usd": 72971.6906,
+      "fdv_usd": 343787.82018,
+      "vol_24h": 481052.350934904,
+      "chg_24h": 27.65,
       "tx_24h": {
-        "buys": 5693,
-        "sells": 5401,
-        "buyers": 1445,
+        "buys": 5727,
+        "sells": 5402,
+        "buyers": 1448,
         "sellers": 1545,
-        "unique_traders": 2215
+        "unique_traders": 2219
       },
-      "age_days": 2.562,
-      "score": 78.5,
+      "age_days": 2.566,
+      "score": 78.4,
       "score_parts": {
-        "liquidity": 24.9,
+        "liquidity": 24.8,
         "turnover": 20.0,
         "trade_balance": 14.6,
         "age": 9.0,
@@ -6806,22 +6806,22 @@
       "address": "ryQsNtFKjnEowjJvyBbBzpW79NzCizgpB98byEhHPEm",
       "dex": "pumpswap",
       "created_at": "2026-12-03T03:56:10Z",
-      "price_usd": 2.4849031317804082e-05,
-      "reserve_usd": 12052.981,
-      "fdv_usd": 23919.1700404297,
-      "vol_24h": 533311.11888656,
-      "chg_24h": -91.07,
+      "price_usd": 2.5396576747555674e-05,
+      "reserve_usd": 12273.4838,
+      "fdv_usd": 24466.4199621436,
+      "vol_24h": 530030.461395256,
+      "chg_24h": -90.494,
       "tx_24h": {
-        "buys": 8940,
-        "sells": 7890,
-        "buyers": 2410,
-        "sellers": 2936,
-        "unique_traders": 3636
+        "buys": 8875,
+        "sells": 7846,
+        "buyers": 2394,
+        "sellers": 2921,
+        "unique_traders": 3616
       },
-      "age_days": 1.368,
-      "score": 37.5,
+      "age_days": 1.373,
+      "score": 37.6,
       "score_parts": {
-        "liquidity": 14.4,
+        "liquidity": 14.5,
         "turnover": 0.0,
         "trade_balance": 14.1,
         "age": 9.0,
@@ -6833,26 +6833,26 @@
       "address": "Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
       "dex": "raydium",
       "created_at": "2026-05-01T00:03:14Z",
-      "price_usd": 0.08147674338419457,
-      "reserve_usd": 2404047.9648,
-      "fdv_usd": 81401536.4440695,
-      "vol_24h": 1383434.07394132,
-      "chg_24h": -5.659,
+      "price_usd": 0.0814959692639999,
+      "reserve_usd": 2402617.914,
+      "fdv_usd": 81679566.1422387,
+      "vol_24h": 1378317.00112104,
+      "chg_24h": -4.71,
       "tx_24h": {
-        "buys": 3886,
-        "sells": 4623,
-        "buyers": 474,
-        "sellers": 496,
-        "unique_traders": 722
+        "buys": 3861,
+        "sells": 4599,
+        "buyers": 472,
+        "sellers": 495,
+        "unique_traders": 719
       },
-      "age_days": 217.53,
-      "score": 98.1,
+      "age_days": 217.535,
+      "score": 98.2,
       "score_parts": {
         "liquidity": 40.0,
         "turnover": 20.0,
         "trade_balance": 13.7,
         "age": 15.0,
-        "price": 9.4
+        "price": 9.5
       }
     },
     {
@@ -6860,24 +6860,24 @@
       "address": "6QBZTrQjWFe5o57yVivdHbjizXoWRV4pw5nZ9iCSgBby",
       "dex": "pumpswap",
       "created_at": "2026-12-04T05:32:38Z",
-      "price_usd": 0.00038679724447986244,
-      "reserve_usd": 45355.1045,
-      "fdv_usd": 379830.8433,
-      "vol_24h": 2200639.18503335,
-      "chg_24h": 1302.914,
+      "price_usd": 0.0003935562168771881,
+      "reserve_usd": 46240.1554,
+      "fdv_usd": 395163.5973,
+      "vol_24h": 2212382.71702488,
+      "chg_24h": 1359.546,
       "tx_24h": {
-        "buys": 28103,
-        "sells": 21334,
-        "buyers": 6410,
-        "sellers": 5382,
-        "unique_traders": 7378
+        "buys": 28267,
+        "sells": 21479,
+        "buyers": 6449,
+        "sellers": 5418,
+        "unique_traders": 7429
       },
-      "age_days": 0.301,
-      "score": 48.0,
+      "age_days": 0.306,
+      "score": 48.2,
       "score_parts": {
-        "liquidity": 22.1,
+        "liquidity": 22.2,
         "turnover": 0.0,
-        "trade_balance": 12.9,
+        "trade_balance": 13.0,
         "age": 3.0,
         "price": 10.0
       }
@@ -6887,19 +6887,19 @@
       "address": "2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C",
       "dex": "orca",
       "created_at": "2026-05-09T02:35:31Z",
-      "price_usd": 930.570465640342,
-      "reserve_usd": 3564370.7117,
-      "fdv_usd": 101948549.627862,
-      "vol_24h": 28288697.8023192,
-      "chg_24h": 34.508,
+      "price_usd": 927.4309266312027,
+      "reserve_usd": 3553498.5247,
+      "fdv_usd": 101348377.112324,
+      "vol_24h": 28293223.1371515,
+      "chg_24h": 33.333,
       "tx_24h": {
-        "buys": 41538,
-        "sells": 42169,
-        "buyers": 5605,
-        "sellers": 5964,
-        "unique_traders": 7271
+        "buys": 41563,
+        "sells": 42198,
+        "buyers": 5616,
+        "sellers": 5976,
+        "unique_traders": 7284
       },
-      "age_days": 209.424,
+      "age_days": 209.429,
       "score": 99.9,
       "score_parts": {
         "liquidity": 40.0,
@@ -7102,7 +7102,7 @@
         "sellers": 2,
         "unique_traders": 4
       },
-      "age_days": 0.006,
+      "age_days": 0.01,
       "score": 19.0,
       "score_parts": {
         "liquidity": 0.0,
@@ -7129,7 +7129,7 @@
         "sellers": 3,
         "unique_traders": 7
       },
-      "age_days": 0.006,
+      "age_days": 0.01,
       "score": 17.0,
       "score_parts": {
         "liquidity": 0.0,
@@ -7156,7 +7156,7 @@
         "sellers": 1,
         "unique_traders": 4
       },
-      "age_days": 0.006,
+      "age_days": 0.01,
       "score": 16.0,
       "score_parts": {
         "liquidity": 0.0,
@@ -7183,7 +7183,7 @@
         "sellers": 2,
         "unique_traders": 7
       },
-      "age_days": 0.006,
+      "age_days": 0.01,
       "score": 41.0,
       "score_parts": {
         "liquidity": 0.0,
@@ -7210,7 +7210,7 @@
         "sellers": 1,
         "unique_traders": 3
       },
-      "age_days": 0.006,
+      "age_days": 0.01,
       "score": 22.4,
       "score_parts": {
         "liquidity": 1.0,
@@ -7237,7 +7237,7 @@
         "sellers": 2,
         "unique_traders": 4
       },
-      "age_days": 0.006,
+      "age_days": 0.01,
       "score": 34.7,
       "score_parts": {
         "liquidity": 0.0,
@@ -7264,7 +7264,7 @@
         "sellers": 47,
         "unique_traders": 48
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 42.2,
       "score_parts": {
         "liquidity": 2.3,
@@ -7291,7 +7291,7 @@
         "sellers": 18,
         "unique_traders": 78
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 51.3,
       "score_parts": {
         "liquidity": 25.8,
@@ -7318,7 +7318,7 @@
         "sellers": 11,
         "unique_traders": 44
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 50.1,
       "score_parts": {
         "liquidity": 7.9,
@@ -7345,7 +7345,7 @@
         "sellers": 2,
         "unique_traders": 4
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 29.9,
       "score_parts": {
         "liquidity": 5.5,
@@ -7372,7 +7372,7 @@
         "sellers": 4,
         "unique_traders": 7
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 36.9,
       "score_parts": {
         "liquidity": 0.0,
@@ -7399,7 +7399,7 @@
         "sellers": 9,
         "unique_traders": 13
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 37.6,
       "score_parts": {
         "liquidity": 0.0,
@@ -7426,7 +7426,7 @@
         "sellers": 4,
         "unique_traders": 4
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 34.4,
       "score_parts": {
         "liquidity": 7.1,
@@ -7453,7 +7453,7 @@
         "sellers": 4,
         "unique_traders": 5
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 29.9,
       "score_parts": {
         "liquidity": 2.2,
@@ -7480,7 +7480,7 @@
         "sellers": 10,
         "unique_traders": 14
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 37.2,
       "score_parts": {
         "liquidity": 0.0,
@@ -7507,7 +7507,7 @@
         "sellers": 9,
         "unique_traders": 14
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 34.1,
       "score_parts": {
         "liquidity": 0.7,
@@ -7534,7 +7534,7 @@
         "sellers": 2,
         "unique_traders": 3
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 15.5,
       "score_parts": {
         "liquidity": 0.0,
@@ -7561,7 +7561,7 @@
         "sellers": 6,
         "unique_traders": 8
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 48.1,
       "score_parts": {
         "liquidity": 2.5,
@@ -7588,7 +7588,7 @@
         "sellers": 7,
         "unique_traders": 7
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 53.2,
       "score_parts": {
         "liquidity": 8.5,
@@ -7615,7 +7615,7 @@
         "sellers": 2,
         "unique_traders": 4
       },
-      "age_days": 0.006,
+      "age_days": 0.011,
       "score": 31.3,
       "score_parts": {
         "liquidity": 0.9,
@@ -7644,7 +7644,7 @@
         "sellers": 431,
         "unique_traders": 462
       },
-      "age_days": 0.58,
+      "age_days": 0.585,
       "score": 87.8,
       "score_parts": {
         "liquidity": 40.0,
@@ -7671,7 +7671,7 @@
         "sellers": 829,
         "unique_traders": 3110
       },
-      "age_days": 0.655,
+      "age_days": 0.659,
       "score": 74.4,
       "score_parts": {
         "liquidity": 40.0,
@@ -7698,7 +7698,7 @@
         "sellers": 251,
         "unique_traders": 263
       },
-      "age_days": 0.555,
+      "age_days": 0.559,
       "score": 85.2,
       "score_parts": {
         "liquidity": 38.9,
@@ -7725,7 +7725,7 @@
         "sellers": 210,
         "unique_traders": 216
       },
-      "age_days": 0.461,
+      "age_days": 0.465,
       "score": 85.7,
       "score_parts": {
         "liquidity": 37.7,
@@ -7752,7 +7752,7 @@
         "sellers": 26,
         "unique_traders": 1960
       },
-      "age_days": 0.78,
+      "age_days": 0.785,
       "score": 57.2,
       "score_parts": {
         "liquidity": 31.4,
@@ -7779,7 +7779,7 @@
         "sellers": 26,
         "unique_traders": 1975
       },
-      "age_days": 0.132,
+      "age_days": 0.137,
       "score": 55.9,
       "score_parts": {
         "liquidity": 30.1,
@@ -7806,7 +7806,7 @@
         "sellers": 28,
         "unique_traders": 1993
       },
-      "age_days": 0.087,
+      "age_days": 0.092,
       "score": 55.6,
       "score_parts": {
         "liquidity": 29.7,
@@ -7833,7 +7833,7 @@
         "sellers": 24,
         "unique_traders": 2884
       },
-      "age_days": 0.129,
+      "age_days": 0.134,
       "score": 56.1,
       "score_parts": {
         "liquidity": 29.6,
@@ -7860,7 +7860,7 @@
         "sellers": 34,
         "unique_traders": 919
       },
-      "age_days": 0.267,
+      "age_days": 0.272,
       "score": 55.9,
       "score_parts": {
         "liquidity": 29.0,
@@ -7887,7 +7887,7 @@
         "sellers": 6270,
         "unique_traders": 13987
       },
-      "age_days": 0.69,
+      "age_days": 0.695,
       "score": 47.1,
       "score_parts": {
         "liquidity": 26.5,
@@ -7914,7 +7914,7 @@
         "sellers": 8571,
         "unique_traders": 11366
       },
-      "age_days": 0.426,
+      "age_days": 0.43,
       "score": 54.2,
       "score_parts": {
         "liquidity": 26.2,
@@ -7941,7 +7941,7 @@
         "sellers": 5229,
         "unique_traders": 7217
       },
-      "age_days": 0.301,
+      "age_days": 0.306,
       "score": 49.0,
       "score_parts": {
         "liquidity": 23.0,
@@ -7968,7 +7968,7 @@
         "sellers": 4663,
         "unique_traders": 5891
       },
-      "age_days": 0.643,
+      "age_days": 0.648,
       "score": 48.0,
       "score_parts": {
         "liquidity": 21.3,
@@ -7995,7 +7995,7 @@
         "sellers": 304,
         "unique_traders": 334
       },
-      "age_days": 0.088,
+      "age_days": 0.092,
       "score": 64.8,
       "score_parts": {
         "liquidity": 17.8,
@@ -8022,7 +8022,7 @@
         "sellers": 8360,
         "unique_traders": 11538
       },
-      "age_days": 0.487,
+      "age_days": 0.492,
       "score": 40.8,
       "score_parts": {
         "liquidity": 17.1,
@@ -8049,7 +8049,7 @@
         "sellers": 4602,
         "unique_traders": 5550
       },
-      "age_days": 0.925,
+      "age_days": 0.93,
       "score": 36.5,
       "score_parts": {
         "liquidity": 14.9,
@@ -8076,7 +8076,7 @@
         "sellers": 164,
         "unique_traders": 2082
       },
-      "age_days": 0.516,
+      "age_days": 0.521,
       "score": 38.1,
       "score_parts": {
         "liquidity": 14.3,
@@ -8103,7 +8103,7 @@
         "sellers": 3469,
         "unique_traders": 4049
       },
-      "age_days": 0.348,
+      "age_days": 0.353,
       "score": 33.3,
       "score_parts": {
         "liquidity": 13.6,
@@ -8130,7 +8130,7 @@
         "sellers": 4691,
         "unique_traders": 5349
       },
-      "age_days": 0.841,
+      "age_days": 0.845,
       "score": 32.3,
       "score_parts": {
         "liquidity": 11.7,
@@ -8157,7 +8157,7 @@
         "sellers": 1533,
         "unique_traders": 2732
       },
-      "age_days": 0.668,
+      "age_days": 0.672,
       "score": 34.7,
       "score_parts": {
         "liquidity": 7.3,
@@ -8184,7 +8184,7 @@
         "sellers": 4111,
         "unique_traders": 4614
       },
-      "age_days": 0.841,
+      "age_days": 0.846,
       "score": 22.2,
       "score_parts": {
         "liquidity": 5.6,
@@ -8211,7 +8211,7 @@
         "sellers": 1365,
         "unique_traders": 2181
       },
-      "age_days": 0.399,
+      "age_days": 0.404,
       "score": 16.5,
       "score_parts": {
         "liquidity": 3.2,
@@ -8238,7 +8238,7 @@
         "sellers": 2464,
         "unique_traders": 4783
       },
-      "age_days": 0.724,
+      "age_days": 0.729,
       "score": 28.5,
       "score_parts": {
         "liquidity": 3.1,
@@ -8265,7 +8265,7 @@
         "sellers": 7720,
         "unique_traders": 7799
       },
-      "age_days": 0.928,
+      "age_days": 0.933,
       "score": 18.8,
       "score_parts": {
         "liquidity": 2.9,
@@ -8292,7 +8292,7 @@
         "sellers": 11186,
         "unique_traders": 11240
       },
-      "age_days": 0.568,
+      "age_days": 0.573,
       "score": 17.6,
       "score_parts": {
         "liquidity": 2.8,
@@ -8315,5 +8315,5 @@
     "narratives": 7,
     "tokens": 50
   },
-  "note": "SOL trades at $66.60 (+5.14% 24h, -9.22% 7d). On a market-cap-weighted 7-day basis, Decentralized Finance (DeFi) holds up best at -2.7% while Liquid Staking Tokens trails at -9.0%. Among Solana pools indexed with 24h volume, the median 1-7 day old pool holds $2,352 of liquidity versus $1,319 for pools younger than a day (1.78x); 54% of that cohort is still under $5k. Across the 25 pools in the sample younger than 24h, 8 (32%) score below 35/100 on the Survival Score. Pools younger than 24h make up 53.8% of the top-volume sample while pools older than 90 days hold 31.2% - the launch funnel narrows within the first week. The top 10 Solana tokens hold 91.2% of tracked ecosystem market cap; the long tail of the remaining 40 tokens is 8.8%. In the unfiltered launch feed, 96% of 52 new pools sit under $5k of liquidity at birth (median $1,454)."
+  "note": "SOL trades at $66.60 (+5.14% 24h, -9.22% 7d). On a market-cap-weighted 7-day basis, Decentralized Finance (DeFi) holds up best at -2.7% while Liquid Staking Tokens trails at -9.0%. Among Solana pools indexed with 24h volume, the median 1-7 day old pool holds $2,352 of liquidity versus $1,319 for pools younger than a day (1.78x); 54% of that cohort is still under $5k. Across the 25 pools in the sample younger than 24h, 8 (32%) score below 35/100 on the Survival Score. Pools younger than 24h make up 53.8% of the top-volume sample while pools older than 90 days hold 31.2% - the launch funnel narrows within the first week. In CoinGecko's solana-ecosystem category (50 tokens, stablecoins and wrapped assets included) the top 10 hold 91.2% of market cap and the remaining 40 hold 8.8%. In the unfiltered launch feed, 96% of 52 new pools sit under $5k of liquidity at birth (median $1,454)."
 }

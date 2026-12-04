@@ -227,7 +227,7 @@
   <!-- 3. MOVERS -->
   <section id="tab-movers" class="panel" role="tabpanel">
     <div class="card" style="margin-bottom:16px">
-      <h2>Solana ecosystem movers <span class="hint" id="moversHint"></span></h2>
+      <h2>Solana ecosystem movers <span class="hint" id="moversHint">CoinGecko solana-ecosystem category · stablecoins and wrapped assets included</span></h2>
       <div class="input-row" style="margin-bottom:12px">
         <input id="tokenSearch" placeholder="Filter by symbol or name…" />
         <select id="tokenRange">
@@ -241,7 +241,7 @@
           <thead><tr>
             <th data-sort="rank">#</th><th data-sort="name">Token</th><th data-sort="price">Price</th>
             <th data-sort="chg_24h">24h</th><th data-sort="chg_7d">7d</th><th data-sort="chg_30d">30d</th>
-            <th data-sort="market_cap">Market cap</th><th data-sort="vol_24h">24h volume</th><th data-sort="volshare">24h vol share</th>
+            <th data-sort="market_cap">Market cap</th><th data-sort="vol_24h">24h volume</th><th data-sort="turnover">Vol / MCap</th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -448,7 +448,7 @@ function renderKpis() {
   var ls = d.launch_sample || {};
   document.getElementById("kpiRow").innerHTML = [
     '<div class="card"><div class="kpi-label">SOL spot</div><div class="kpi-val">' + fmtUsd(sol.current_price) + '</div><div class="kpi-sub">24h ' + fmtPct(sol.chg_24h) + ' · 7d ' + fmtPct(sol.chg_7d) + '</div></div>',
-    '<div class="card"><div class="kpi-label">Tracked ecosystem mcap</div><div class="kpi-val">' + fmtUsd(conc.tracked_mcap) + '</div><div class="kpi-sub">' + fmtInt(conc.tracked_tokens) + ' Solana tokens · top 10 = ' + (conc.top10_share || 0).toFixed(1) + '%</div></div>',
+    '<div class="card"><div class="kpi-label">Tracked category mcap</div><div class="kpi-val">' + fmtUsd(conc.tracked_mcap) + '</div><div class="kpi-sub">' + fmtInt(conc.tracked_tokens) + ' Solana tokens · top 10 = ' + (conc.top10_share || 0).toFixed(1) + '%</div></div>',
     '<div class="card"><div class="kpi-label">Best 7d narrative</div><div class="kpi-val" style="font-size:1.15rem">' + esc(best.name || "—") + '</div><div class="kpi-sub">7d ' + fmtPct(best.ret_7d_weighted) + ' · 24h ' + fmtPct(best.ret_24h_weighted) + '</div></div>',
     '<div class="card"><div class="kpi-label">New pools under $5k at birth</div><div class="kpi-val">' + (ls.share_below_5k === null || ls.share_below_5k === undefined ? "—" : ls.share_below_5k.toFixed(0) + "%") + '</div><div class="kpi-sub">' + fmtInt(ls.pools) + ' launches · median ' + fmtUsd(ls.median_liq) + '</div></div>'
   ].join("");
@@ -683,8 +683,9 @@ function renderBoard() {
 function renderTokens() {
   var conc = DATA.concentration || {};
   document.getElementById("concentrationLine").textContent = conc.tracked_tokens ?
-    ("Top 10 tokens hold " + conc.top10_share.toFixed(1) + "% of the " + fmtUsd(conc.tracked_mcap) + " tracked; the long tail (" +
-      (conc.tracked_tokens - 10) + " tokens, median " + fmtUsd(conc.median_mcap_outside_top10) + ") holds " + conc.long_tail_share.toFixed(1) + "%.") : "";
+    ("In CoinGecko's solana-ecosystem category (" + (conc.tracked_tokens) + " tokens, " + fmtUsd(conc.tracked_mcap) + ", stablecoins and wrapped assets included), the top 10 hold " +
+      conc.top10_share.toFixed(1) + "% of market cap and the remaining " + (conc.tracked_tokens - 10) + " hold " + conc.long_tail_share.toFixed(1) +
+      "% (median " + fmtUsd(conc.median_mcap_outside_top10) + ").") : "";
   var rows = (DATA.tokens || []).slice();
   rows.forEach(function (t, i) { t._rank = i + 1; t.turnover = t.market_cap ? (t.vol_24h || 0) / t.market_cap * 100 : null; });
 
