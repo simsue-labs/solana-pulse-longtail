@@ -191,7 +191,7 @@
         <table id="cohortTable">
           <thead><tr>
             <th>Pool age</th><th>Pools</th><th>Share of sample</th><th>Median liquidity</th>
-            <th>25th pct liquidity</th><th>&lt; $5k</th><th>≥ $25k</th><th>≥ $250k</th><th>Median turnover</th><th>Median trades (24h)</th>
+            <th>25th pct liquidity</th><th>&lt; $5k</th><th>≥ $25k</th><th>≥ $250k</th><th>Aggregate turnover</th><th>Median trades (24h)</th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -253,7 +253,7 @@
   <!-- 4. WALLET -->
   <section id="tab-wallet" class="panel" role="tabpanel">
     <div class="card" style="margin-bottom:16px">
-      <h2>Live Solana wallet inspector <span class="hint">api.mainnet-beta.solana.com</span></h2>
+      <h2>Live Solana wallet inspector <span class="hint">public Solana RPC · fallback chain</span></h2>
       <p class="small" style="margin-bottom:12px">
         Reads the wallet straight from Solana mainnet (<code>getBalance</code>, <code>getTokenAccountsByOwner</code>,
         <code>getSignaturesForAddress</code>) and prices the SOL balance with the CoinGecko SOL ticker.
@@ -457,7 +457,8 @@ function renderNarratives() {
   var rows = (DATA.narratives || []).slice();
   rows.sort(function (a, b) { return (b.market_cap || 0) - (a.market_cap || 0); });
   document.querySelector("#narrativeTable tbody").innerHTML = rows.map(function (n) {
-    var turnover = n.market_cap ? (n.volume_24h || 0) / n.market_cap * 100 : null;
+    var turnoverBase = Math.max(num(n.market_cap) || 0, num(n.constituents_mcap) || 0);
+    var turnover = turnoverBase ? (n.volume_24h || 0) / turnoverBase * 100 : null;
     var bw = "";
     if (n.best_7d && n.worst_7d) {
       bw = '<span class="pos">' + esc(n.best_7d.symbol) + " " + (n.best_7d.chg_7d === null ? "" : n.best_7d.chg_7d.toFixed(1) + "%") + "</span> / " +
@@ -565,7 +566,7 @@ function renderLab() {
     return "<tr><td><strong>" + esc(c.bucket) + "</strong></td><td>" + fmtInt(c.pools) + "</td><td>" + (c.share_of_sample == null ? "—" : c.share_of_sample.toFixed(1) + "%") +
       "</td><td>" + fmtUsd(c.median_liq) + "</td><td>" + fmtUsd(c.p25_liq) + "</td><td>" + (c.share_below_5k == null ? "—" : '<span class="neg">' + c.share_below_5k.toFixed(1) + "%</span>") +
       "</td><td>" + (c.share_above_25k == null ? "—" : c.share_above_25k.toFixed(1) + "%") + "</td><td>" + (c.share_above_250k == null ? "—" : c.share_above_250k.toFixed(1) + "%") +
-      "</td><td>" + (c.median_turnover == null ? "—" : c.median_turnover.toFixed(2) + "×") + "</td><td>" + fmtInt(c.median_trades) + "</td></tr>";
+      "</td><td>" + (c.aggregate_turnover == null ? "—" : c.aggregate_turnover.toFixed(2) + "×") + "</td><td>" + fmtInt(c.median_trades) + "</td></tr>";
   }).join("");
 
   document.querySelector("#venueTable tbody").innerHTML = (DATA.venues || []).map(function (v) {
@@ -725,10 +726,24 @@ function inspectWallet(addr) {
     return;
   }
   box.innerHTML = '<span class="muted">Querying Solana mainnet…</span>';
-  var rpc = "https://api.mainnet-beta.solana.com";
+  var RPCS = ["https://api.mainnet.solana.com", "https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"];
   var headers = { "Content-Type": "application/json" };
+  function callOn(rpc, body) {
+    return fetch(rpc, { method: "POST", headers: headers, body: JSON.stringify(body) }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok || (j && j.error)) throw new Error((j && j.error && j.error.message) || ("HTTP " + r.status));
+        return j;
+      });
+    });
+  }
   function call(body) {
-    return fetch(rpc, { method: "POST", headers: headers, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+    var i = 0;
+    function attempt() {
+      if (i >= RPCS.length) return Promise.reject(new Error("every public RPC refused this call"));
+      var rpc = RPCS[i++];
+      return callOn(rpc, body).catch(function () { return attempt(); });
+    }
+    return attempt();
   }
   Promise.all([
     call({ jsonrpc: "2.0", id: 1, method: "getBalance", params: [addr] }),
@@ -739,7 +754,7 @@ function inspectWallet(addr) {
     if (bal.error || tok.error) throw new Error((bal.error && bal.error.message) || (tok.error && tok.error.message));
     var lamports = (bal.result && bal.result.value) || 0;
     var sol = lamports / 1e9;
-    var price = (DATA && DATA.sol && DATA.sol.current_price) || 0;
+    var solPrice = (DATA && DATA.sol && DATA.sol.current_price) || 0;
     var accounts = (tok.result && tok.result.value) || [];
     var sigs = (sig.result) || [];
     var holdings = accounts.map(function (a) {
@@ -749,7 +764,7 @@ function inspectWallet(addr) {
 
     box.innerHTML =
       '<div class="grid-4" style="margin-top:6px">' +
-      '<div class="card"><div class="kpi-label">SOL balance</div><div class="kpi-val">' + sol.toFixed(4) + '</div><div class="kpi-sub">≈ ' + fmtUsd(sol * price) + ' at ' + fmtUsd(price) + '</div></div>' +
+      '<div class="card"><div class="kpi-label">SOL balance</div><div class="kpi-val">' + sol.toFixed(4) + '</div><div class="kpi-sub">≈ ' + fmtUsd(sol * solPrice) + ' at ' + fmtUsd(solPrice) + '</div></div>' +
       '<div class="card"><div class="kpi-label">SPL token accounts</div><div class="kpi-val">' + accounts.length + '</div><div class="kpi-sub">non-empty: ' + holdings.length + '</div></div>' +
       '<div class="card"><div class="kpi-label">Recent signatures</div><div class="kpi-val">' + sigs.length + '</div><div class="kpi-sub">latest 10 requests</div></div>' +
       '<div class="card"><div class="kpi-label">Source</div><div class="kpi-val" style="font-size:1rem">Mainnet RPC</div><div class="kpi-sub">read-only</div></div>' +
@@ -758,7 +773,7 @@ function inspectWallet(addr) {
         holdings.map(function (h) { return "<tr><td><code>" + esc(h.mint) + "</code></td><td>" + h.amount.toLocaleString("en-US", { maximumFractionDigits: 4 }) + "</td></tr>"; }).join("") +
         "</tbody></table></div>" : '<p class="small" style="margin-top:10px">No non-zero SPL token accounts returned.</p>');
   }).catch(function (err) {
-    box.innerHTML = '<span class="neg">RPC query failed: ' + esc(err.message) + '. The public endpoint rate-limits; try again in a few seconds.</span>';
+    box.innerHTML = '<span class="neg">RPC query failed: ' + esc(err.message) + '. Public endpoints rate-limit by IP; try again shortly or use another address.</span>';
   });
 }
 

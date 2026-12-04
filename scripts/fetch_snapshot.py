@@ -357,8 +357,9 @@ def cohort_stats(pools, now):
     for label, lo, hi in AGE_BUCKETS:
         rows = [p for p in pools if p["age_days"] is not None and lo <= p["age_days"] < hi]
         liq = sorted([p["reserve_usd"] for p in rows if p["reserve_usd"] is not None])
-        turnover = [(p["vol_24h"] / p["reserve_usd"]) for p in rows
-                    if p["reserve_usd"] and p["vol_24h"] is not None]
+        vol_sum = sum((p["vol_24h"] or 0.0) for p in rows)
+        liq_sum = sum((p["reserve_usd"] or 0.0) for p in rows)
+        turnover = [vol_sum / liq_sum] if liq_sum else []
         tx = [((p["tx_24h"] or {}).get("buys") or 0) + ((p["tx_24h"] or {}).get("sells") or 0) for p in rows]
         n = len(rows)
         buckets.append({
@@ -370,7 +371,9 @@ def cohort_stats(pools, now):
             "share_below_5k": round(100.0 * sum(1 for x in liq if x < 5000) / len(liq), 1) if liq else None,
             "share_above_25k": round(100.0 * sum(1 for x in liq if x >= 25000) / len(liq), 1) if liq else None,
             "share_above_250k": round(100.0 * sum(1 for x in liq if x >= 250000) / len(liq), 1) if liq else None,
-            "median_turnover": round(statistics.median(turnover), 2) if turnover else None,
+            "aggregate_turnover": round(vol_sum / liq_sum, 2) if liq_sum else None,
+            "volume_24h": round(vol_sum, 0),
+            "liquidity_total": round(liq_sum, 0),
             "median_trades": round(statistics.median(tx), 0) if tx else None,
         })
 
