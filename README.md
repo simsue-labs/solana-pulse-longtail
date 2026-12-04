@@ -11,7 +11,7 @@ Solana traders ask three questions in the same minute: *which narrative is being
 ## What it does
 
 ### 1. Narrative rotation (not just a leaderboard)
-Eight Solana-relevant narratives (Solana ecosystem, AI, Meme, DePIN, RWA, DeFi, Liquid Staking, Gaming) are rebuilt from their **top 30 constituents**: a market-cap-weighted 24h and 7d return per narrative, plotted in a rotation quadrant so you can see the difference between a narrative with momentum and one merely bouncing after a drawdown.
+Seven Solana-relevant narratives (AI, Meme, DePIN, RWA, DeFi, Liquid Staking, Gaming) are rebuilt from their **top 30 constituents**: a market-cap-weighted 24h and 7d return per narrative, plotted in a rotation quadrant so you can see the difference between a narrative with momentum and one merely bouncing after a drawdown.
 
 ![Rotation quadrant and generated note](docs/screenshot-rotation.png)
 
