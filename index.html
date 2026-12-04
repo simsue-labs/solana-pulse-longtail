@@ -502,6 +502,21 @@ function renderQuadrant() {
       }
     },
     plugins: [{
+      id: "pointLabels",
+      afterDatasetsDraw: function (chart) {
+        var ctx = chart.ctx, meta = chart.getDatasetMeta(0);
+        ctx.save();
+        ctx.font = "11px -apple-system, Segoe UI, Roboto, sans-serif";
+        ctx.fillStyle = "#cbd5e1";
+        (meta.data || []).forEach(function (el, i) {
+          var p = chart.data.datasets[0].data[i];
+          if (!p || !p.label) return;
+          var short = p.label.replace(/ \(.*\)/, "").replace("Decentralized Finance", "DeFi").replace("Liquid Staking Tokens", "LST");
+          ctx.fillText(short, el.x + 9, el.y - 8);
+        });
+        ctx.restore();
+      }
+    }, {
       id: "quadLines",
       afterDraw: function (chart) {
         var x = chart.scales.x, y = chart.scales.y, ctx = chart.ctx;
