@@ -1,0 +1,4 @@
+.env
+.env.github
+*.key
+data/.cache/

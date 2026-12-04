@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Solana Pulse — Narrative Rotation &amp; Launch Survival Lab</title>
+<meta name="description" content="A Solana analytics dashboard built on the CoinGecko API and Solana RPC: which narratives are rotating, how new DEX pools survive their first days, and what a wallet actually holds." />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#070b14; --surface:#0f172a; --surface-2:#162038; --border:#1e293b;
+    --text:#f8fafc; --muted:#94a3b8; --teal:#2dd4bf; --purple:#a78bfa;
+    --green:#34d399; --red:#f87171; --amber:#fbbf24; --blue:#60a5fa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+    background:radial-gradient(circle at top right,#131c36 0%,var(--bg) 55%);
+    color:var(--text);min-height:100vh;line-height:1.55;
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:1280px;margin:0 auto;padding:22px 18px 40px}
+  header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:14px}
+  .brand h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .badge{font-size:.7rem;padding:3px 9px;border-radius:999px;background:rgba(45,212,191,.14);color:var(--teal);border:1px solid rgba(45,212,191,.35);font-weight:600}
+  .badge.snapshot{background:rgba(167,139,250,.14);color:var(--purple);border-color:rgba(167,139,250,.35)}
+  .brand p{color:var(--muted);font-size:.88rem;margin-top:4px;max-width:70ch}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  button,.btn{background:var(--surface-2);color:var(--text);border:1px solid var(--border);padding:8px 13px;border-radius:10px;font-size:.82rem;font-weight:600;cursor:pointer;transition:border-color .15s,transform .15s;font-family:inherit}
+  button:hover{border-color:var(--teal);transform:translateY(-1px)}
+  button.primary{background:linear-gradient(135deg,#0d9488,#6366f1);border:none}
+  button.ghost{background:transparent}
+  nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;position:sticky;top:0;z-index:20;background:rgba(7,11,20,.92);backdrop-filter:blur(8px);padding:8px 0}
+  .tab-btn{padding:8px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:.83rem}
+  .tab-btn[aria-selected="true"]{background:var(--surface-2);color:var(--teal);border-color:var(--teal)}
+  .panel{display:none}
+  .panel.active{display:block}
+  .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin-bottom:16px}
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;margin-bottom:16px}
+  .card{background:rgba(15,23,42,.88);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .card h2{font-size:1rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .card h2 .hint{font-size:.72rem;color:var(--muted);font-weight:500}
+  .kpi-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .kpi-val{font-size:1.5rem;font-weight:800;margin-top:4px;line-height:1.2}
+  .kpi-sub{font-size:.78rem;margin-top:3px;color:var(--muted)}
+  .pos{color:var(--green)}.neg{color:var(--red)}.warn{color:var(--amber)}.muted{color:var(--muted)}
+  .note-card{background:linear-gradient(135deg,rgba(45,212,191,.09),rgba(167,139,250,.09));border:1px solid rgba(45,212,191,.28);border-radius:16px;padding:16px;margin-bottom:16px}
+  .note-card .note-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .note-card h2{font-size:.95rem;color:var(--teal);letter-spacing:.02em;text-transform:uppercase}
+  #noteText{font-size:.94rem;line-height:1.65;color:#e2e8f0}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:.84rem}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+  th{color:var(--muted);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;user-select:none}
+  th.no-sort{cursor:default}
+  th.sorted::after{content:" ▾";color:var(--teal)}
+  th.sorted.asc::after{content:" ▴"}
+  tr:hover td{background:rgba(255,255,255,.025)}
+  td.wrap{white-space:normal}
+  .pill{padding:2px 8px;border-radius:6px;font-size:.72rem;font-weight:700;display:inline-block}
+  .pill-ok{background:rgba(52,211,153,.14);color:var(--green)}
+  .pill-warn{background:rgba(251,191,36,.14);color:var(--amber)}
+  .pill-risk{background:rgba(248,113,113,.14);color:var(--red)}
+  .pill-info{background:rgba(96,165,250,.14);color:var(--blue)}
+  .score{display:flex;align-items:center;gap:8px;min-width:140px}
+  .score-bar{flex:1;height:7px;background:#1e293b;border-radius:99px;overflow:hidden}
+  .score-bar>span{display:block;height:100%;border-radius:99px}
+  .input-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  input,select{background:#0b1120;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.86rem;font-family:inherit;flex:1;min-width:220px}
+  input:focus,select:focus{outline:none;border-color:var(--teal)}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+  .modal-backdrop.open{display:flex}
+  .modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;max-width:480px;width:100%}
+  .modal h3{margin-bottom:8px;font-size:1.05rem}
+  .modal p{font-size:.84rem;color:var(--muted);margin-bottom:12px}
+  .modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.75rem;color:var(--muted);margin-top:8px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+  .method p,.method li{font-size:.86rem;color:#cbd5e1;line-height:1.7}
+  .method h3{font-size:.95rem;margin:16px 0 6px;color:var(--teal)}
+  .method ul{padding-left:20px;margin-bottom:6px}
+  .method code{background:#1e293b;padding:1px 6px;border-radius:5px;font-size:.79rem}
+  footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted)}
+  .chart-box{position:relative;height:300px}
+  .chart-box.tall{height:340px}
+  .small{font-size:.76rem;color:var(--muted)}
+  .funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:4px}
+  .funnel div{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:10px}
+  .funnel b{display:block;font-size:1.15rem;margin-top:2px}
+  @media(max-width:640px){
+    .brand h1{font-size:1.35rem}
+    .grid-2{grid-template-columns:1fr}
+    .chart-box{height:260px}
+    th,td{padding:8px 7px;font-size:.79rem}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>Solana Pulse <span class="badge">Long Tail Hackathon</span> <span class="badge snapshot" id="dataBadge">snapshot</span></h1>
+      <p>Which Solana narratives are rotating · how new DEX pools survive their first days · what a wallet actually holds. Built on the CoinGecko API and Solana mainnet RPC.</p>
+    </div>
+    <div class="actions">
+      <button id="btnCopyNote" class="ghost" title="Copy the generated market note">Copy note</button>
+      <button id="btnLive" title="Fetch live prices from CoinGecko">Live prices</button>
+      <button id="btnApiModal">API key</button>
+      <a class="btn" href="https://github.com/simsue-labs/solana-pulse-longtail" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab-btn" role="tab" aria-selected="true" data-tab="rotation">1 · Rotation</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="lab">2 · Launch Survival Lab</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="movers">3 · Movers</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="wallet">4 · Wallet</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="method">5 · Method</button>
+  </nav>
+
+  <!-- 1. ROTATION -->
+  <section id="tab-rotation" class="panel active" role="tabpanel">
+    <div class="grid-4" id="kpiRow"></div>
+    <div class="note-card">
+      <div class="note-head">
+        <h2>Generated market note</h2>
+        <span class="small" id="noteMeta"></span>
+      </div>
+      <div id="noteText">Loading…</div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Rotation quadrant <span class="hint">x: 7-day weighted return · y: 24-hour weighted return</span></h2>
+        <div class="chart-box"><canvas id="quadrantChart"></canvas></div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--green)"></span>momentum (7d &gt; 0)</span>
+          <span><span class="dot" style="background:var(--amber)"></span>early bounce (7d &lt; 0, 24h &gt; 0)</span>
+          <span><span class="dot" style="background:var(--red)"></span>drawdown (both &lt; 0)</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>24h volume by narrative <span class="hint">USD</span></h2>
+        <div class="chart-box"><canvas id="volumeChart"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Tracked narratives <span class="hint">market-cap weighted, top 30 constituents each</span></h2>
+      <div class="table-wrap">
+        <table id="narrativeTable">
+          <thead><tr>
+            <th data-sort="name">Narrative</th>
+            <th data-sort="market_cap">Market cap</th>
+            <th data-sort="market_cap_change_24h">24h mcap</th>
+            <th data-sort="ret_7d_weighted">7d weighted</th>
+            <th data-sort="volume_24h">24h volume</th>
+            <th data-sort="turnover">Vol / MCap</th>
+            <th class="no-sort">7d best / worst constituent</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. LAUNCH SURVIVAL LAB -->
+  <section id="tab-lab" class="panel" role="tabpanel">
+    <div class="card" style="margin-bottom:16px">
+      <h2>The question <span class="hint">why a pool survives its first week</span></h2>
+      <p class="small" style="font-size:.88rem;color:#cbd5e1">
+        Memecoin launches are cheap; liquidity that stays is not. This tab compares the <b>top-volume Solana pools</b>
+        by launch age against the <b>unfiltered launch feed</b>, and scores every young pool on a published
+        0–100 Survival Score so a trader can see which new pools still have real money behind them.
+      </p>
+      <div class="funnel" id="funnelRow"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Median liquidity by pool age <span class="hint">log scale · USD</span></h2>
+        <div class="chart-box"><canvas id="cohortChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Share of pools under $5k liquidity <span class="hint">% of each age cohort</span></h2>
+        <div class="chart-box"><canvas id="thinChart"></canvas></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <h2>Age cohorts <span class="hint" id="cohortHint"></span></h2>
+      <div class="table-wrap">
+        <table id="cohortTable">
+          <thead><tr>
+            <th>Pool age</th><th>Pools</th><th>Share of sample</th><th>Median liquidity</th>
+            <th>25th pct liquidity</th><th>&lt; $5k</th><th>≥ $25k</th><th>≥ $250k</th><th>Median turnover</th><th>Median trades (24h)</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:10px">Cross-sectional sample: the top-volume Solana pools indexed by CoinGecko Onchain at snapshot time. Select "Method" for the coverage caveat.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Launch venues <span class="hint">pools ≤ 30 days old, in sample</span></h2>
+        <div class="table-wrap">
+          <table id="venueTable">
+            <thead><tr><th>Venue</th><th>Pools</th><th>Median liquidity</th><th>&lt; $5k</th><th>24h volume</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Launch feed at birth <span class="hint">unfiltered newest pools</span></h2>
+        <div id="launchDetail"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>New pools worth watching <span class="hint">≤ 24h old · ranked by liquidity · score breakdown on hover</span></h2>
+      <div class="table-wrap">
+        <table id="boardTable">
+          <thead><tr><th>Pool</th><th>Venue</th><th>Age</th><th>Liquidity</th><th>24h volume</th><th>Turnover</th><th>Buys / sells</th><th class="no-sort">Survival score</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MOVERS -->
+  <section id="tab-movers" class="panel" role="tabpanel">
+    <div class="card" style="margin-bottom:16px">
+      <h2>Solana ecosystem movers <span class="hint" id="moversHint"></span></h2>
+      <div class="input-row" style="margin-bottom:12px">
+        <input id="tokenSearch" placeholder="Filter by symbol or name…" />
+        <select id="tokenRange">
+          <option value="all">All tracked Solana tokens</option>
+          <option value="longtail">Long tail only (outside top 10 by market cap)</option>
+          <option value="top10">Top 10 only</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table id="tokenTable">
+          <thead><tr>
+            <th data-sort="rank">#</th><th data-sort="name">Token</th><th data-sort="price">Price</th>
+            <th data-sort="chg_24h">24h</th><th data-sort="chg_7d">7d</th><th data-sort="chg_30d">30d</th>
+            <th data-sort="market_cap">Market cap</th><th data-sort="vol_24h">24h volume</th><th data-sort="turnover">Vol / MCap</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:10px" id="concentrationLine"></p>
+    </div>
+  </section>
+
+  <!-- 4. WALLET -->
+  <section id="tab-wallet" class="panel" role="tabpanel">
+    <div class="card" style="margin-bottom:16px">
+      <h2>Live Solana wallet inspector <span class="hint">api.mainnet-beta.solana.com</span></h2>
+      <p class="small" style="margin-bottom:12px">
+        Reads the wallet straight from Solana mainnet (<code>getBalance</code>, <code>getTokenAccountsByOwner</code>,
+        <code>getSignaturesForAddress</code>) and prices the SOL balance with the CoinGecko SOL ticker.
+      </p>
+      <div class="input-row">
+        <input id="walletInput" placeholder="Solana address" value="FmWMZhqQMk2gqc52WguAe3YZPsBvRFteEuwVtD6eVEEv" />
+        <button id="btnInspect" class="primary">Inspect</button>
+        <button id="btnPhantom">Connect Phantom</button>
+      </div>
+      <div id="walletResult" class="small">Enter an address to query mainnet.</div>
+    </div>
+    <div class="card">
+      <h2>Why this belongs here <span class="hint">Solana integration</span></h2>
+      <p class="small" style="font-size:.87rem;color:#cbd5e1">
+        The dashboard answers three questions a Solana trader asks in the same minute: which narrative is being bought,
+        whether a new pool is real, and what my own wallet is exposed to. The wallet view joins CoinGecko market prices
+        with on-chain SPL token accounts, so the same page that ranks narratives also tells you the USD value of what you hold.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. METHOD -->
+  <section id="tab-method" class="panel method" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>How CoinGecko API is used</h2>
+        <ul>
+          <li><code>/coins/markets?category=solana-ecosystem</code> — 50 Solana tokens with 24h / 7d / 30d performance, market cap and volume (Movers tab, SOL ticker).</li>
+          <li><code>/coins/markets?category={narrative}</code> — top 30 constituents of each tracked narrative, used to compute a market-cap-weighted 24h and 7d return (Rotation quadrant).</li>
+          <li><code>/coins/categories</code> — narrative market caps and 24h changes (narrative table, volume chart).</li>
+          <li>CoinGecko Onchain (GeckoTerminal API v2) <code>/networks/solana/pools</code>, <code>/trending_pools</code>, <code>/new_pools</code> — pool liquidity, 24h volume, trade counts and creation time (Survival Lab).</li>
+        </ul>
+        <p>No key is needed to view the app: <code>data/snapshot.json</code> is a real capture committed with the repo. With an Analyst/Demo key, "Live prices" refreshes the SOL price and every token row from the API in the browser; the key stays in <code>localStorage</code> and is never committed.</p>
+      </div>
+      <div class="card">
+        <h2>How Solana is used</h2>
+        <ul>
+          <li>Live mainnet RPC reads: SOL balance, SPL token accounts (with mint and UI amount), recent signatures.</li>
+          <li>Phantom wallet connect: the inspector can query the connected wallet's own address.</li>
+          <li>Every pool, venue and token figure is a Solana mainnet object (pool address, venue id, token mint).</li>
+        </ul>
+        <p>Nothing is written on-chain; the app is read-only.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <h2>Survival Score — the exact weights</h2>
+      <p>Each pool gets 0–100. The score is deliberately simple so it can be argued with:</p>
+      <ul>
+        <li><b>Liquidity depth (0–40)</b>: log scale, $1k → 0, $1M → 40. Thin reserves are the first thing that breaks slippage.</li>
+        <li><b>Turnover sanity (0–20)</b>: 24h volume ÷ liquidity. 0.5×–10× is healthy; below that the pool is dead, far above it is churn or wash-trading.</li>
+        <li><b>Trade balance (0–15)</b>: buys ÷ (buys + sells) close to 0.5 scores best; a 100% one-sided tape with fewer than 10 trades is halved.</li>
+        <li><b>Age (0–15)</b>: surviving 24h, 7d, 30d is the strongest observable signal; a pool older than 30 days earns the full 15.</li>
+        <li><b>Price behaviour (0–10)</b>: a −80% day is a rug signature, not a dip.</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <h2>Limits we do not hide</h2>
+      <ul>
+        <li><b>Coverage.</b> The pool sample is the highest-volume Solana pools the public API returns (200 pools, 10 pages). Pools with no 24h volume are not in it, so the sample is survivorship-biased by construction.</li>
+        <li><b>Cross-section, not tracking.</b> Cohorts are compared at one instant; we do not follow the same pool over time. A 1–7 day cohort therefore mixes pools that were strong at launch with pools that just listed.</li>
+        <li><b>Weighted returns are not index returns.</b> They are the market-cap-weighted return of each narrative's top 30 constituents, a momentum proxy, not a tradable index.</li>
+        <li><b>Snapshot age.</b> Every figure carries its capture time; the app never presents stale data as live.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Attribution &amp; repo</h2>
+      <p>Market, category and pool data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>. On-chain reads by the public Solana mainnet RPC. Built for the Long Tail: Analytics, Data &amp; Media track (December 2026).</p>
+      <p class="small" style="margin-top:8px">Source: <a href="https://github.com/simsue-labs/solana-pulse-longtail" target="_blank" rel="noopener">github.com/simsue-labs/solana-pulse-longtail</a> · Snapshot builder: <code>scripts/fetch_snapshot.py</code></p>
+      <p class="small" style="margin-top:8px">Runtime errors this session: <b id="errCount">0</b></p>
+    </div>
+  </section>
+
+  <footer>
+    <div>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a> &amp; Solana Mainnet RPC · snapshot <span id="footerTime">—</span></div>
+    <div>No API keys are stored in this repository. Keys entered in the UI stay in your browser's localStorage.</div>
+  </footer>
+</div>
+
+<!-- API key modal -->
+<div class="modal-backdrop" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+  <div class="modal">
+    <h3 id="apiModalTitle">CoinGecko API settings</h3>
+    <p>The dashboard works without a key using the committed snapshot. Add your own Demo or Analyst key to refresh prices in the browser; it stays in localStorage.</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <select id="apiTier">
+        <option value="demo">Demo / Public API (api.coingecko.com)</option>
+        <option value="pro">Analyst / Pro API (pro-api.coingecko.com)</option>
+      </select>
+      <input id="apiKey" type="password" placeholder="x-cg-demo-api-key or x-cg-pro-api-key" autocomplete="off" />
+    </div>
+    <div class="row">
+      <button id="btnApiCancel">Cancel</button>
+      <button id="btnApiSave" class="primary">Save</button>
+    </div>
+    <p id="apiStatus" class="small" style="margin-top:10px"></p>
+  </div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------ *
+ * Solana Pulse — front-end
+ * Data: data/snapshot.json (built by scripts/fetch_snapshot.py)
+ * ------------------------------------------------------------------ */
+window.__pulseErrors = [];
+window.addEventListener("error", function (e) { window.__pulseErrors.push(String(e.message || e)); });
+window.addEventListener("unhandledrejection", function (e) { window.__pulseErrors.push(String((e.reason && e.reason.message) || e.reason)); });
+
+var DATA = null;
+var charts = {};
+var state = { tokenSort: { key: "rank", asc: true }, tokenSearch: "", tokenRange: "all" };
+
+/* ---------- formatting ---------- */
+function num(v) { var n = Number(v); return isFinite(n) ? n : null; }
+function fmtUsd(n, digits) {
+  n = num(n);
+  if (n === null) return "—";
+  var a = Math.abs(n), d = digits === undefined ? 2 : digits;
+  if (a >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+  if (a >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
+  if (a >= 1e3) return "$" + (n / 1e3).toFixed(1) + "K";
+  if (a >= 1) return "$" + n.toFixed(d);
+  if (a === 0) return "$0";
+  return "$" + n.toPrecision(3);
+}
+function fmtPct(n) {
+  n = num(n);
+  if (n === null) return '<span class="muted">—</span>';
+  var cls = n >= 0 ? "pos" : "neg";
+  return '<span class="' + cls + '">' + (n >= 0 ? "+" : "") + n.toFixed(2) + "%</span>";
+}
+function fmtAge(d) {
+  d = num(d);
+  if (d === null) return "—";
+  if (d < 1) return (d * 24).toFixed(1) + "h";
+  if (d < 60) return d.toFixed(1) + "d";
+  return (d / 30).toFixed(1) + "mo";
+}
+function fmtInt(n) {
+  n = num(n);
+  if (n === null) return "—";
+  return Math.round(n).toLocaleString("en-US");
+}
+function esc(s) {
+  return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function colorFor(score) { return score >= 65 ? "#34d399" : score >= 35 ? "#fbbf24" : "#f87171"; }
+
+/* ---------- boot ---------- */
+function boot() {
+  fetch("data/snapshot.json", { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("snapshot HTTP " + r.status);
+      return r.json();
+    })
+    .then(function (d) {
+      DATA = d;
+      renderAll("snapshot");
+    })
+    .catch(function (err) {
+      document.getElementById("noteText").textContent =
+        "Could not load data/snapshot.json (" + err.message + "). Run: python3 scripts/fetch_snapshot.py";
+      document.getElementById("errCount").textContent = String(window.__pulseErrors.length);
+    });
+}
+
+function renderAll(mode) {
+  var meta = (DATA && DATA.meta) || {};
+  var stamp = meta.fetched_at_utc || "—";
+  document.getElementById("dataBadge").textContent = mode === "live" ? "live prices" : "snapshot";
+  document.getElementById("footerTime").textContent = stamp;
+  document.getElementById("noteMeta").textContent = "generated from measured fields · data " + stamp;
+  document.getElementById("errCount").textContent = String(window.__pulseErrors.length);
+  renderKpis();
+  document.getElementById("noteText").textContent = DATA.note || "—";
+  renderNarratives();
+  renderQuadrant();
+  renderVolumeChart();
+  renderLab();
+  renderTokens();
+}
+
+/* ---------- rotation ---------- */
+function renderKpis() {
+  var d = DATA, sol = d.sol || {}, conc = d.concentration || {};
+  var narr = (d.narratives || []).filter(function (n) { return n.ret_7d_weighted !== null && n.ret_7d_weighted !== undefined; });
+  narr.sort(function (a, b) { return b.ret_7d_weighted - a.ret_7d_weighted; });
+  var best = narr[0] || {}, worst = narr[narr.length - 1] || {};
+  var fresh = d.fresh_cohort || {};
+  var ls = d.launch_sample || {};
+  document.getElementById("kpiRow").innerHTML = [
+    '<div class="card"><div class="kpi-label">SOL spot</div><div class="kpi-val">' + fmtUsd(sol.current_price) + '</div><div class="kpi-sub">24h ' + fmtPct(sol.chg_24h) + ' · 7d ' + fmtPct(sol.chg_7d) + '</div></div>',
+    '<div class="card"><div class="kpi-label">Tracked ecosystem mcap</div><div class="kpi-val">' + fmtUsd(conc.tracked_mcap) + '</div><div class="kpi-sub">' + fmtInt(conc.tracked_tokens) + ' Solana tokens · top 10 = ' + (conc.top10_share || 0).toFixed(1) + '%</div></div>',
+    '<div class="card"><div class="kpi-label">Best 7d narrative</div><div class="kpi-val" style="font-size:1.15rem">' + esc(best.name || "—") + '</div><div class="kpi-sub">7d ' + fmtPct(best.ret_7d_weighted) + ' · 24h ' + fmtPct(best.ret_24h_weighted) + '</div></div>',
+    '<div class="card"><div class="kpi-label">New pools under $5k at birth</div><div class="kpi-val">' + (ls.share_below_5k === null || ls.share_below_5k === undefined ? "—" : ls.share_below_5k.toFixed(0) + "%") + '</div><div class="kpi-sub">' + fmtInt(ls.pools) + ' launches · median ' + fmtUsd(ls.median_liq) + '</div></div>'
+  ].join("");
+}
+
+function renderNarratives() {
+  var rows = (DATA.narratives || []).slice();
+  rows.sort(function (a, b) { return (b.market_cap || 0) - (a.market_cap || 0); });
+  document.querySelector("#narrativeTable tbody").innerHTML = rows.map(function (n) {
+    var turnover = n.market_cap ? (n.volume_24h || 0) / n.market_cap * 100 : null;
+    var bw = "";
+    if (n.best_7d && n.worst_7d) {
+      bw = '<span class="pos">' + esc(n.best_7d.symbol) + " " + (n.best_7d.chg_7d === null ? "" : n.best_7d.chg_7d.toFixed(1) + "%") + "</span> / " +
+           '<span class="neg">' + esc(n.worst_7d.symbol) + " " + (n.worst_7d.chg_7d === null ? "" : n.worst_7d.chg_7d.toFixed(1) + "%") + "</span>";
+    } else { bw = '<span class="muted">—</span>'; }
+    return "<tr><td><strong>" + esc(n.name) + "</strong></td><td>" + fmtUsd(n.market_cap) + "</td><td>" + fmtPct(n.market_cap_change_24h) +
+      "</td><td>" + fmtPct(n.ret_7d_weighted) + "</td><td>" + fmtUsd(n.volume_24h) + "</td><td>" +
+      (turnover === null ? "—" : turnover.toFixed(2) + "%") + "</td><td>" + bw + "</td></tr>";
+  }).join("");
+}
+
+function renderQuadrant() {
+  var narr = (DATA.narratives || []).filter(function (n) {
+    return num(n.ret_7d_weighted) !== null && num(n.ret_24h_weighted) !== null;
+  });
+  var pts = narr.map(function (n) {
+    var x = n.ret_7d_weighted, y = n.ret_24h_weighted;
+    var c = x > 0 ? "#34d399" : (y > 0 ? "#fbbf24" : "#f87171");
+    return { x: x, y: y, label: n.name, bg: c };
+  });
+  drawChart("quadrant", document.getElementById("quadrantChart"), {
+    type: "scatter",
+    data: { datasets: [{ data: pts, pointRadius: 8, pointHoverRadius: 11, backgroundColor: pts.map(function (p) { return p.bg; }), borderColor: "#0b1120", borderWidth: 1 }] },
+    options: {
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function (ctx) {
+              var p = ctx.raw;
+              return p.label + ": 7d " + p.x.toFixed(2) + "%, 24h " + p.y.toFixed(2) + "%";
+            }
+          }
+        }
+      },
+      scales: {
+        x: { title: { display: true, text: "7-day weighted return (%)", color: "#94a3b8" }, grid: { color: "#1e293b" }, ticks: { color: "#94a3b8" } },
+        y: { title: { display: true, text: "24-hour weighted return (%)", color: "#94a3b8" }, grid: { color: "#1e293b" }, ticks: { color: "#94a3b8" } }
+      }
+    },
+    plugins: [{
+      id: "quadLines",
+      afterDraw: function (chart) {
+        var x = chart.scales.x, y = chart.scales.y, ctx = chart.ctx;
+        ctx.save();
+        ctx.strokeStyle = "#334155"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+        if (x.getPixelForValue(0) > x.left && x.getPixelForValue(0) < x.right) {
+          ctx.beginPath(); ctx.moveTo(x.getPixelForValue(0), y.top); ctx.lineTo(x.getPixelForValue(0), y.bottom); ctx.stroke();
+        }
+        if (y.getPixelForValue(0) > y.top && y.getPixelForValue(0) < y.bottom) {
+          ctx.beginPath(); ctx.moveTo(x.left, y.getPixelForValue(0)); ctx.lineTo(x.right, y.getPixelForValue(0)); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }]
+  });
+}
+
+function renderVolumeChart() {
+  var rows = (DATA.narratives || []).slice().sort(function (a, b) { return (b.volume_24h || 0) - (a.volume_24h || 0); });
+  drawChart("volume", document.getElementById("volumeChart"), {
+    type: "bar",
+    data: {
+      labels: rows.map(function (n) { return n.name.length > 18 ? n.name.slice(0, 17) + "…" : n.name; }),
+      datasets: [{
+        label: "24h volume (USD)",
+        data: rows.map(function (n) { return n.volume_24h || 0; }),
+        backgroundColor: "rgba(45,212,191,.6)",
+        borderRadius: 6
+      }]
+    },
+    options: {
+      maintainAspectRatio: false, indexAxis: "y",
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: function (ctx) { return fmtUsd(ctx.raw); } } }
+      },
+      scales: {
+        x: { grid: { color: "#1e293b" }, ticks: { color: "#94a3b8", callback: function (v) { return fmtUsd(v, 0); } } },
+        y: { grid: { display: false }, ticks: { color: "#94a3b8" } }
+      }
+    }
+  });
+}
+
+/* ---------- launch lab ---------- */
+function renderLab() {
+  var cohorts = DATA.cohorts || [];
+  var fresh = DATA.fresh_cohort || {};
+  var ls = DATA.launch_sample || {};
+  var sample = DATA.sample || {};
+
+  document.getElementById("funnelRow").innerHTML = [
+    ["Unfiltered launch feed", fmtInt(ls.pools) + " pools", "median " + fmtUsd(ls.median_liq) + " at birth"],
+    ["Under $5k at birth", (ls.share_below_5k == null ? "—" : ls.share_below_5k.toFixed(0) + "%"), "of the newest launches"],
+    ["Top-volume sample", fmtInt(sample.pools_scanned), "pools indexed with 24h volume"],
+    ["≤ 24h old in sample", (fresh.share_below_5k == null ? "—" : fresh.share_below_5k.toFixed(0) + "%") + " under $5k", "median score " + (fresh.median_score == null ? "—" : fresh.median_score)]
+  ].map(function (x) {
+    return "<div><span class='kpi-label'>" + esc(x[0]) + "</span><b>" + x[1] + "</b><span class='small'>" + x[2] + "</span></div>";
+  }).join("");
+
+  document.getElementById("cohortHint").textContent = "n = " + fmtInt(sample.pools_scanned) + " pools · as of " + ((DATA.meta || {}).fetched_at_utc || "—");
+  document.querySelector("#cohortTable tbody").innerHTML = cohorts.map(function (c) {
+    return "<tr><td><strong>" + esc(c.bucket) + "</strong></td><td>" + fmtInt(c.pools) + "</td><td>" + (c.share_of_sample == null ? "—" : c.share_of_sample.toFixed(1) + "%") +
+      "</td><td>" + fmtUsd(c.median_liq) + "</td><td>" + fmtUsd(c.p25_liq) + "</td><td>" + (c.share_below_5k == null ? "—" : '<span class="neg">' + c.share_below_5k.toFixed(1) + "%</span>") +
+      "</td><td>" + (c.share_above_25k == null ? "—" : c.share_above_25k.toFixed(1) + "%") + "</td><td>" + (c.share_above_250k == null ? "—" : c.share_above_250k.toFixed(1) + "%") +
+      "</td><td>" + (c.median_turnover == null ? "—" : c.median_turnover.toFixed(2) + "×") + "</td><td>" + fmtInt(c.median_trades) + "</td></tr>";
+  }).join("");
+
+  document.querySelector("#venueTable tbody").innerHTML = (DATA.venues || []).map(function (v) {
+    return "<tr><td><strong>" + esc(v.venue) + "</strong></td><td>" + fmtInt(v.pools_30d) + "</td><td>" + fmtUsd(v.median_liq) + "</td><td>" +
+      (v.share_below_5k == null ? "—" : v.share_below_5k.toFixed(0) + "%") + "</td><td>" + fmtUsd(v.volume_24h) + "</td></tr>";
+  }).join("") || '<tr><td colspan="5" class="muted">No venue data in sample.</td></tr>';
+
+  document.getElementById("launchDetail").innerHTML =
+    '<div class="funnel">' +
+    '<div><span class="kpi-label">Pools in feed</span><b>' + fmtInt(ls.pools) + '</b></div>' +
+    '<div><span class="kpi-label">Under $1k</span><b>' + (ls.share_below_1k == null ? "—" : ls.share_below_1k.toFixed(0) + "%") + '</b></div>' +
+    '<div><span class="kpi-label">Above $25k</span><b class="pos">' + (ls.share_above_25k == null ? "—" : ls.share_above_25k.toFixed(0) + "%") + '</b></div>' +
+    '</div>' +
+    '<div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Venue</th><th>Pools</th><th>Under $5k</th></tr></thead><tbody>' +
+    (ls.by_venue || []).map(function (v) {
+      return "<tr><td>" + esc(v.venue) + "</td><td>" + fmtInt(v.pools) + "</td><td>" + (v.share_below_5k == null ? "—" : v.share_below_5k.toFixed(0) + "%") + "</td></tr>";
+    }).join("") + "</tbody></table></div>" +
+    '<p class="small" style="margin-top:8px">Every pool the newest-pools feed returned, no volume filter: this is the population a memecoin trader sees at launch.</p>';
+
+  renderCohortChart();
+  renderThinChart();
+  renderBoard();
+}
+
+function renderCohortChart() {
+  var cohorts = DATA.cohorts || [];
+  drawChart("cohort", document.getElementById("cohortChart"), {
+    type: "bar",
+    data: {
+      labels: cohorts.map(function (c) { return c.bucket; }),
+      datasets: [{
+        label: "Median liquidity",
+        data: cohorts.map(function (c) { return c.median_liq || 1; }),
+        backgroundColor: cohorts.map(function (c) { return (c.share_below_5k || 0) > 60 ? "rgba(248,113,113,.75)" : "rgba(45,212,191,.75)"; }),
+        borderRadius: 6
+      }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function (ctx) {
+              var c = cohorts[ctx.dataIndex] || {};
+              return [fmtUsd(c.median_liq) + " median", fmtInt(c.pools) + " pools", (c.share_below_5k == null ? "" : c.share_below_5k.toFixed(0) + "% under $5k")];
+            }
+          }
+        }
+      },
+      scales: {
+        y: { type: "logarithmic", grid: { color: "#1e293b" }, ticks: { color: "#94a3b8", callback: function (v) { return fmtUsd(v, 0); } } },
+        x: { grid: { display: false }, ticks: { color: "#94a3b8" } }
+      }
+    }
+  });
+}
+
+function renderThinChart() {
+  var cohorts = DATA.cohorts || [];
+  drawChart("thin", document.getElementById("thinChart"), {
+    type: "bar",
+    data: {
+      labels: cohorts.map(function (c) { return c.bucket + " (n=" + c.pools + ")"; }),
+      datasets: [{
+        label: "Share under $5k",
+        data: cohorts.map(function (c) { return c.share_below_5k === null ? 0 : c.share_below_5k; }),
+        backgroundColor: "rgba(251,191,36,.7)",
+        borderRadius: 6
+      }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (ctx) { return ctx.raw.toFixed(1) + "% under $5k"; } } } },
+      scales: {
+        y: { max: 100, grid: { color: "#1e293b" }, ticks: { color: "#94a3b8", callback: function (v) { return v + "%"; } } },
+        x: { grid: { display: false }, ticks: { color: "#94a3b8" } }
+      }
+    }
+  });
+}
+
+function renderBoard() {
+  var rows = DATA.new_pool_board || [];
+  document.querySelector("#boardTable tbody").innerHTML = rows.map(function (p) {
+    var tx = p.tx_24h || {};
+    var turnover = (p.reserve_usd && p.vol_24h !== null) ? p.vol_24h / p.reserve_usd : null;
+    var parts = p.score_parts || {};
+    var tip = "liquidity " + (parts.liquidity || 0) + " + turnover " + (parts.turnover || 0) + " + balance " + (parts.trade_balance || 0) + " + age " + (parts.age || 0) + " + price " + (parts.price || 0);
+    return "<tr title=\"" + esc(tip) + "\"><td><strong>" + esc(p.name) + "</strong></td><td>" + esc(p.dex || "—") + "</td><td>" + fmtAge(p.age_days) +
+      "</td><td>" + fmtUsd(p.reserve_usd) + "</td><td>" + fmtUsd(p.vol_24h) + "</td><td>" + (turnover === null ? "—" : turnover.toFixed(1) + "×") +
+      "</td><td>" + fmtInt(tx.buys) + " / " + fmtInt(tx.sells) + "</td><td><div class='score'><div class='score-bar'><span style='width:" +
+      Math.max(2, Math.min(100, p.score || 0)) + "%;background:" + colorFor(p.score) + "'></span></div><b>" + (p.score === null || p.score === undefined ? "—" : p.score) + "</b></div></td></tr>";
+  }).join("") || '<tr><td colspan="8" class="muted">No pools younger than 24h in this sample.</td></tr>';
+}
+
+/* ---------- movers ---------- */
+function renderTokens() {
+  var conc = DATA.concentration || {};
+  document.getElementById("concentrationLine").textContent = conc.tracked_tokens ?
+    ("Top 10 tokens hold " + conc.top10_share.toFixed(1) + "% of the " + fmtUsd(conc.tracked_mcap) + " tracked; the long tail (" +
+      (conc.tracked_tokens - 10) + " tokens, median " + fmtUsd(conc.median_mcap_outside_top10) + ") holds " + conc.long_tail_share.toFixed(1) + "%.") : "";
+  var rows = (DATA.tokens || []).slice();
+  rows.forEach(function (t, i) { t._rank = i + 1; t.turnover = t.market_cap ? (t.vol_24h || 0) / t.market_cap * 100 : null; });
+
+  if (state.tokenRange === "longtail") rows = rows.filter(function (t) { return t._rank > 10; });
+  if (state.tokenRange === "top10") rows = rows.filter(function (t) { return t._rank <= 10; });
+  var q = state.tokenSearch.trim().toLowerCase();
+  if (q) rows = rows.filter(function (t) { return (t.symbol + " " + t.name).toLowerCase().indexOf(q) !== -1; });
+
+  var key = state.tokenSort.key, asc = state.tokenSort.asc;
+  rows.sort(function (a, b) {
+    var av = key === "rank" ? a._rank : a[key];
+    var bv = key === "rank" ? b._rank : b[key];
+    av = (av === null || av === undefined) ? (asc ? Infinity : -Infinity) : av;
+    bv = (bv === null || bv === undefined) ? (asc ? Infinity : -Infinity) : bv;
+    if (typeof av === "string") return asc ? av.localeCompare(bv) : bv.localeCompare(av);
+    return asc ? av - bv : bv - av;
+  });
+
+  document.querySelector("#tokenTable tbody").innerHTML = rows.map(function (t) {
+    return "<tr><td>" + t._rank + "</td><td><strong>" + esc(t.symbol) + "</strong> <span class='muted'>" + esc(t.name) + "</span></td><td>" + fmtUsd(t.price) +
+      "</td><td>" + fmtPct(t.chg_24h) + "</td><td>" + fmtPct(t.chg_7d) + "</td><td>" + fmtPct(t.chg_30d) + "</td><td>" + fmtUsd(t.market_cap) +
+      "</td><td>" + fmtUsd(t.vol_24h) + "</td><td>" + (t.turnover === null ? "—" : t.turnover.toFixed(2) + "%") + "</td></tr>";
+  }).join("") || '<tr><td colspan="9" class="muted">No tokens match this filter.</td></tr>';
+}
+
+function wireTokenTable() {
+  document.querySelectorAll("#tokenTable th[data-sort]").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var k = th.getAttribute("data-sort");
+      if (state.tokenSort.key === k) state.tokenSort.asc = !state.tokenSort.asc;
+      else { state.tokenSort.key = k; state.tokenSort.asc = true; }
+      document.querySelectorAll("#tokenTable th").forEach(function (x) { x.classList.remove("sorted", "asc"); });
+      th.classList.add("sorted");
+      if (state.tokenSort.asc) th.classList.add("asc");
+      renderTokens();
+    });
+  });
+  document.getElementById("tokenSearch").addEventListener("input", function (e) { state.tokenSearch = e.target.value || ""; renderTokens(); });
+  document.getElementById("tokenRange").addEventListener("change", function (e) { state.tokenRange = e.target.value; renderTokens(); });
+}
+
+/* ---------- charts ---------- */
+function drawChart(id, canvas, cfg) {
+  if (!canvas || typeof Chart === "undefined") return;
+  if (charts[id]) { charts[id].destroy(); }
+  charts[id] = new Chart(canvas, cfg);
+}
+
+/* ---------- wallet ---------- */
+function inspectWallet(addr) {
+  var box = document.getElementById("walletResult");
+  addr = (addr || "").trim();
+  if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr)) {
+    box.innerHTML = '<span class="neg">That does not look like a base58 Solana address.</span>';
+    return;
+  }
+  box.innerHTML = '<span class="muted">Querying Solana mainnet…</span>';
+  var rpc = "https://api.mainnet-beta.solana.com";
+  var headers = { "Content-Type": "application/json" };
+  function call(body) {
+    return fetch(rpc, { method: "POST", headers: headers, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+  }
+  Promise.all([
+    call({ jsonrpc: "2.0", id: 1, method: "getBalance", params: [addr] }),
+    call({ jsonrpc: "2.0", id: 2, method: "getTokenAccountsByOwner", params: [addr, { programId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" }, { encoding: "jsonParsed" }] }),
+    call({ jsonrpc: "2.0", id: 3, method: "getSignaturesForAddress", params: [addr, { limit: 10 }] })
+  ]).then(function (res) {
+    var bal = res[0], tok = res[1], sig = res[2];
+    if (bal.error || tok.error) throw new Error((bal.error && bal.error.message) || (tok.error && tok.error.message));
+    var lamports = (bal.result && bal.result.value) || 0;
+    var sol = lamports / 1e9;
+    var price = (DATA && DATA.sol && DATA.sol.current_price) || 0;
+    var accounts = (tok.result && tok.result.value) || [];
+    var sigs = (sig.result) || [];
+    var holdings = accounts.map(function (a) {
+      var info = (a.account && a.account.data && a.account.data.parsed && a.account.data.parsed.info) || {};
+      return { mint: info.mint, amount: (info.tokenAmount && info.tokenAmount.uiAmount) || 0 };
+    }).filter(function (h) { return h.amount > 0; }).sort(function (a, b) { return b.amount - a.amount; }).slice(0, 10);
+
+    box.innerHTML =
+      '<div class="grid-4" style="margin-top:6px">' +
+      '<div class="card"><div class="kpi-label">SOL balance</div><div class="kpi-val">' + sol.toFixed(4) + '</div><div class="kpi-sub">≈ ' + fmtUsd(sol * price) + ' at ' + fmtUsd(price) + '</div></div>' +
+      '<div class="card"><div class="kpi-label">SPL token accounts</div><div class="kpi-val">' + accounts.length + '</div><div class="kpi-sub">non-empty: ' + holdings.length + '</div></div>' +
+      '<div class="card"><div class="kpi-label">Recent signatures</div><div class="kpi-val">' + sigs.length + '</div><div class="kpi-sub">latest 10 requests</div></div>' +
+      '<div class="card"><div class="kpi-label">Source</div><div class="kpi-val" style="font-size:1rem">Mainnet RPC</div><div class="kpi-sub">read-only</div></div>' +
+      '</div>' +
+      (holdings.length ? '<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Mint</th><th>UI amount</th></tr></thead><tbody>' +
+        holdings.map(function (h) { return "<tr><td><code>" + esc(h.mint) + "</code></td><td>" + h.amount.toLocaleString("en-US", { maximumFractionDigits: 4 }) + "</td></tr>"; }).join("") +
+        "</tbody></table></div>" : '<p class="small" style="margin-top:10px">No non-zero SPL token accounts returned.</p>');
+  }).catch(function (err) {
+    box.innerHTML = '<span class="neg">RPC query failed: ' + esc(err.message) + '. The public endpoint rate-limits; try again in a few seconds.</span>';
+  });
+}
+
+/* ---------- live prices ---------- */
+function liveRefresh() {
+  var key = localStorage.getItem("cg_api_key") || "";
+  var tier = localStorage.getItem("cg_api_tier") || "demo";
+  var base = (tier === "pro" && key) ? "https://pro-api.coingecko.com/api/v3" : "https://api.coingecko.com/api/v3";
+  var headers = { Accept: "application/json" };
+  if (key) headers[tier === "pro" ? "x-cg-pro-api-key" : "x-cg-demo-api-key"] = key;
+  var btn = document.getElementById("btnLive");
+  btn.disabled = true; btn.textContent = "Fetching…";
+  fetch(base + "/coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=50&page=1&price_change_percentage=24h,7d,30d", { headers: headers })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (list) {
+      if (!Array.isArray(list) || !list.length) throw new Error("empty response");
+      list.forEach(function (r) {
+        var t = (DATA.tokens || []).find(function (x) { return x.id === r.id; });
+        if (!t) return;
+        t.price = num(r.current_price);
+        t.chg_24h = r.price_change_percentage_24h_in_currency === undefined ? t.chg_24h : num(r.price_change_percentage_24h_in_currency);
+        t.chg_7d = r.price_change_percentage_7d_in_currency === undefined ? t.chg_7d : num(r.price_change_percentage_7d_in_currency);
+        t.chg_30d = r.price_change_percentage_30d_in_currency === undefined ? t.chg_30d : num(r.price_change_percentage_30d_in_currency);
+      });
+      var solRow = (DATA.tokens || []).find(function (t) { return t.id === "solana"; });
+      if (solRow && DATA.sol) { DATA.sol.current_price = solRow.price; DATA.sol.chg_24h = solRow.chg_24h; DATA.sol.chg_7d = solRow.chg_7d; }
+      renderKpis(); renderTokens();
+      var badge = document.getElementById("dataBadge");
+      badge.textContent = "live prices " + new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("noteMeta").textContent = "note generated at snapshot " + ((DATA.meta || {}).fetched_at_utc || "—") + " · prices refreshed live";
+    })
+    .catch(function (err) {
+      var badge = document.getElementById("dataBadge");
+      badge.textContent = "snapshot (live failed: " + err.message + ")";
+    })
+    .then(function () { btn.disabled = false; btn.textContent = "Live prices"; });
+}
+
+/* ---------- tabs, modal, copy ---------- */
+function wireUi() {
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+      document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); });
+      btn.setAttribute("aria-selected", "true");
+      var panel = document.getElementById("tab-" + btn.dataset.tab);
+      if (panel) panel.classList.add("active");
+      Object.keys(charts).forEach(function (k) { if (charts[k]) { try { charts[k].resize(); } catch (e) {} } });
+    });
+  });
+
+  var modal = document.getElementById("apiModal");
+  document.getElementById("btnApiModal").addEventListener("click", function () {
+    document.getElementById("apiKey").value = localStorage.getItem("cg_api_key") || "";
+    document.getElementById("apiTier").value = localStorage.getItem("cg_api_tier") || "demo";
+    document.getElementById("apiStatus").textContent = "";
+    modal.classList.add("open");
+    document.getElementById("apiKey").focus();
+  });
+  document.getElementById("btnApiCancel").addEventListener("click", function () { modal.classList.remove("open"); });
+  document.getElementById("btnApiSave").addEventListener("click", function () {
+    localStorage.setItem("cg_api_key", document.getElementById("apiKey").value.trim());
+    localStorage.setItem("cg_api_tier", document.getElementById("apiTier").value);
+    document.getElementById("apiStatus").textContent = "Saved locally. Use “Live prices” to refresh.";
+    modal.classList.remove("open");
+  });
+  modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+
+  document.getElementById("btnLive").addEventListener("click", liveRefresh);
+  document.getElementById("btnInspect").addEventListener("click", function () {
+    inspectWallet(document.getElementById("walletInput").value);
+  });
+  document.getElementById("walletInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") inspectWallet(e.target.value);
+  });
+  document.getElementById("btnPhantom").addEventListener("click", function () {
+    if (window.solana && window.solana.isPhantom) {
+      window.solana.connect().then(function (resp) {
+        var addr = resp.publicKey.toString();
+        document.getElementById("walletInput").value = addr;
+        inspectWallet(addr);
+      }).catch(function () { document.getElementById("walletResult").innerHTML = '<span class="warn">Phantom connection cancelled.</span>'; });
+    } else {
+      document.getElementById("walletResult").innerHTML = '<span class="warn">Phantom is not installed in this browser. Paste an address above instead.</span>';
+    }
+  });
+  document.getElementById("btnCopyNote").addEventListener("click", function () {
+    var text = document.getElementById("noteText").textContent || "";
+    var btn = this;
+    function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy note"; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else { fallbackCopy(text, done); }
+  });
+  wireTokenTable();
+}
+function fallbackCopy(text, done) {
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch (e) { window.__pulseErrors.push("copy failed"); }
+  document.body.removeChild(ta);
+}
+
+wireUi();
+boot();
+</script>
+</body>
+</html>
