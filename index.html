@@ -155,7 +155,7 @@
             <th data-sort="market_cap_change_24h">24h mcap</th>
             <th data-sort="ret_7d_weighted">7d weighted</th>
             <th data-sort="volume_24h">24h volume</th>
-            <th data-sort="turnover">Vol / MCap</th>
+            <th data-sort="volshare">24h vol share</th>
             <th class="no-sort">7d best / worst constituent</th>
           </tr></thead>
           <tbody></tbody>
@@ -241,7 +241,7 @@
           <thead><tr>
             <th data-sort="rank">#</th><th data-sort="name">Token</th><th data-sort="price">Price</th>
             <th data-sort="chg_24h">24h</th><th data-sort="chg_7d">7d</th><th data-sort="chg_30d">30d</th>
-            <th data-sort="market_cap">Market cap</th><th data-sort="vol_24h">24h volume</th><th data-sort="turnover">Vol / MCap</th>
+            <th data-sort="market_cap">Market cap</th><th data-sort="vol_24h">24h volume</th><th data-sort="volshare">24h vol share</th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -457,8 +457,8 @@ function renderNarratives() {
   var rows = (DATA.narratives || []).slice();
   rows.sort(function (a, b) { return (b.market_cap || 0) - (a.market_cap || 0); });
   document.querySelector("#narrativeTable tbody").innerHTML = rows.map(function (n) {
-    var turnoverBase = Math.max(num(n.market_cap) || 0, num(n.constituents_mcap) || 0);
-    var turnover = turnoverBase ? (n.volume_24h || 0) / turnoverBase * 100 : null;
+    var volTotal = (DATA.narratives || []).reduce(function (sum, x) { return sum + (num(x.volume_24h) || 0); }, 0);
+    var volShare = volTotal ? (n.volume_24h || 0) / volTotal * 100 : null;
     var bw = "";
     if (n.best_7d && n.worst_7d) {
       bw = '<span class="pos">' + esc(n.best_7d.symbol) + " " + (n.best_7d.chg_7d === null ? "" : n.best_7d.chg_7d.toFixed(1) + "%") + "</span> / " +
@@ -466,7 +466,7 @@ function renderNarratives() {
     } else { bw = '<span class="muted">—</span>'; }
     return "<tr><td><strong>" + esc(n.name) + "</strong></td><td>" + fmtUsd(n.market_cap) + "</td><td>" + fmtPct(n.market_cap_change_24h) +
       "</td><td>" + fmtPct(n.ret_7d_weighted) + "</td><td>" + fmtUsd(n.volume_24h) + "</td><td>" +
-      (turnover === null ? "—" : turnover.toFixed(2) + "%") + "</td><td>" + bw + "</td></tr>";
+      (volShare === null ? "—" : volShare.toFixed(1) + "%") + "</td><td>" + bw + "</td></tr>";
   }).join("");
 }
 
