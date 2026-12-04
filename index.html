@@ -841,7 +841,7 @@ function liveRefresh() {
     })
     .catch(function (err) {
       var badge = document.getElementById("dataBadge");
-      badge.textContent = "snapshot (live failed: " + err.message + ")";
+      badge.textContent = "snapshot · live refresh rate-limited (" + err.message + ") — add a key";
     })
     .then(function () { btn.disabled = false; btn.textContent = "Live prices"; });
 }
