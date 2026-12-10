@@ -162,6 +162,8 @@ Market, category and on-chain pool data by [CoinGecko API](https://www.coingecko
 
 **2:37 English walkthrough → https://www.youtube.com/watch?v=pQf5QAD5kO4**
 
+**60-second version, no narration needed → [`docs/solana-pulse-60s.mp4`](docs/solana-pulse-60s.mp4)** (1600×900, captioned, silent). It is generated from this repository, not screen-recorded: `python3 work/longtail_video/build.py` redraws every frame from `data/snapshot.json` and the real stdout of `scripts/verify_snapshot.py`, so the clip cannot show a number the committed snapshot does not contain.
+
 Recorded against the live app on 4 December 2026: the rotation quadrant and the generated market note, the Launch Survival Lab with the 0–100 score and its hover breakdown, movers with the long-tail filter, a live wallet read from Solana mainnet, and the Method tab's endpoints, weights and limits. No numbers in the video are mocked — it is the deployed page reading `data/snapshot.json`.
 
 ## License
