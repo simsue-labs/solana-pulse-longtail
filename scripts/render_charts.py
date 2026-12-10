@@ -88,9 +88,10 @@ class PngCanvas:
     """Same primitives as SvgCanvas, rasterised with Pillow."""
 
     FONTS = [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
         "/usr/share/fonts/truetype/freefont/FreeMono.ttf",
+        "/System/Library/Fonts/Menlo.ttc",
     ]
 
     def __init__(self, w, h):
@@ -106,13 +107,13 @@ class PngCanvas:
         key = (size, weight)
         if key in self._font_cache:
             return self._font_cache[key]
-        path = self.FONTS[0]
-        if weight == "600":
-            bold = path.replace("Mono.ttf", "Mono-Bold.ttf")
+        path = next((p for p in self.FONTS if os.path.exists(p)), None)
+        if path and weight == "600":
+            bold = path.replace("Mono-Regular.ttf", "Mono-Bold.ttf")
             if os.path.exists(bold):
                 path = bold
         try:
-            f = ImageFont.truetype(path, size)
+            f = ImageFont.truetype(path, size) if path else ImageFont.load_default()
         except Exception:  # noqa: BLE001 - fall back to the default bitmap font
             f = ImageFont.load_default()
         self._font_cache[key] = f
@@ -256,7 +257,7 @@ def render_rotation(snap, c):
         c.circle(lx + 7, y - 4, 8, col, opacity=0.9)
         c.text(lx + 7, y, str(i), BG, 10, "600", anchor="middle")
         drop = n.get("outliers_excluded") or []
-        name = n["name"][:20] + (f" (drop {len(drop)})" if drop else "")
+        name = n["name"] + (f" (drop {len(drop)})" if drop else "")
         c.text(lx + 24, y, name, TXT, 12)
         c.text(lx + 24, y + 14, f"{n['ret_7d_weighted']:+.1f}% 7d   {n.get('ret_24h_weighted', 0):+.1f}% 24h", MUTE, 10)
     total_drop = sum(len(n.get("outliers_excluded") or []) for n in ns)

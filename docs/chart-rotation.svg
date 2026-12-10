@@ -43,7 +43,7 @@
 <text x='634.0' y='82.0' fill='#9aa5bd' font-size='11' text-anchor='start'>narrative / 7d / 24h</text>
 <circle cx='641.0' cy='96.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='100.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>1</text>
-<text x='658.0' y='100.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Real World Assets (R</text>
+<text x='658.0' y='100.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Real World Assets (RWA)</text>
 <text x='658.0' y='114.0' fill='#7d879c' font-size='10' text-anchor='start'>-4.9% 7d   -2.6% 24h</text>
 <circle cx='641.0' cy='123.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='127.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>2</text>
@@ -51,15 +51,15 @@
 <text x='658.0' y='141.0' fill='#7d879c' font-size='10' text-anchor='start'>-5.1% 7d   -0.1% 24h</text>
 <circle cx='641.0' cy='150.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='154.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>3</text>
-<text x='658.0' y='154.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Artificial Intellige</text>
+<text x='658.0' y='154.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Artificial Intelligence (AI)</text>
 <text x='658.0' y='168.0' fill='#7d879c' font-size='10' text-anchor='start'>-7.2% 7d   -2.3% 24h</text>
 <circle cx='641.0' cy='177.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='181.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>4</text>
-<text x='658.0' y='181.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Decentralized Financ</text>
+<text x='658.0' y='181.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Decentralized Finance (DeFi)</text>
 <text x='658.0' y='195.0' fill='#7d879c' font-size='10' text-anchor='start'>-8.8% 7d   -2.2% 24h</text>
 <circle cx='641.0' cy='204.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='208.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>5</text>
-<text x='658.0' y='208.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Liquid Staking Token</text>
+<text x='658.0' y='208.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Liquid Staking Tokens</text>
 <text x='658.0' y='222.0' fill='#7d879c' font-size='10' text-anchor='start'>-11.0% 7d   -3.3% 24h</text>
 <circle cx='641.0' cy='231.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='235.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>6</text>
