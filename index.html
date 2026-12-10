@@ -525,9 +525,13 @@ function renderQuadrant() {
           var short = p.label.replace(/ \(.*\)/, "").replace("Decentralized Finance", "DeFi").replace("Liquid Staking Tokens", "LST");
           var w = ctx.measureText(short).width, h = 11;
           var x = el.x + 9, y = el.y - 8, tries = 0;
+          // Near the right edge a right-hand label would be clipped, so put it on the left.
+          if (x + w > chart.chartArea.right - 2) x = el.x - 9 - w;
+          // Keep a gap between labels, not just non-overlap: two boxes that merely
+          // touch read as one word ("MemeLST").
           function overlaps(nx, ny) {
             return placed.some(function (b) {
-              return !(nx + w < b.x || b.x + b.w < nx || ny + h < b.y || b.y + b.h < ny);
+              return !(nx + w + 4 < b.x || b.x + b.w + 4 < nx || ny + h + 3 < b.y || b.y + b.h + 3 < ny);
             });
           }
           while (overlaps(x, y) && tries < 6) { y += 13; tries++; }
