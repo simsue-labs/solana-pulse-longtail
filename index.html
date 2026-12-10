@@ -515,11 +515,24 @@ function renderQuadrant() {
         ctx.save();
         ctx.font = "11px -apple-system, Segoe UI, Roboto, sans-serif";
         ctx.fillStyle = "#cbd5e1";
+        // Two narratives can sit on almost the same point (Meme and LST differ by
+        // 0.1 pp in the 2026-12-10 capture). Draw their labels in pixel space and
+        // push a label down until it no longer covers one already placed.
+        var placed = [];
         (meta.data || []).forEach(function (el, i) {
           var p = chart.data.datasets[0].data[i];
           if (!p || !p.label) return;
           var short = p.label.replace(/ \(.*\)/, "").replace("Decentralized Finance", "DeFi").replace("Liquid Staking Tokens", "LST");
-          ctx.fillText(short, el.x + 9, el.y - 8);
+          var w = ctx.measureText(short).width, h = 11;
+          var x = el.x + 9, y = el.y - 8, tries = 0;
+          function overlaps(nx, ny) {
+            return placed.some(function (b) {
+              return !(nx + w < b.x || b.x + b.w < nx || ny + h < b.y || b.y + b.h < ny);
+            });
+          }
+          while (overlaps(x, y) && tries < 6) { y += 13; tries++; }
+          placed.push({ x: x, y: y, w: w, h: h });
+          ctx.fillText(short, x, y);
         });
         ctx.restore();
       }
