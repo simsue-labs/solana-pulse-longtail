@@ -38,14 +38,18 @@ jobs:
           SOLANA_PULSE_PAGE_SLEEP: '2.5'
         run: python3 scripts/fetch_snapshot.py
 
-      - name: Verify the snapshot (this is the gate)
+      # The charts must be redrawn BEFORE the gate: verify_snapshot.py checks that
+      # the committed SVGs carry the capture time of the snapshot they illustrate,
+      # so verifying first fails on every refresh that actually changes the data
+      # (run 48674596528 failed exactly this way at 23:44Z on 2026-12-10).
+      - name: Redraw the two repo charts from the new snapshot
+        run: python3 scripts/render_charts.py
+
+      - name: Verify the snapshot and the charts it ships (this is the gate)
         run: python3 scripts/verify_snapshot.py
 
       - name: Prove the checks still catch defects
         run: python3 scripts/test_checks.py
-
-      - name: Redraw the two repo charts from the new snapshot
-        run: python3 scripts/render_charts.py
 
       - name: Commit only if the data changed
         run: |
