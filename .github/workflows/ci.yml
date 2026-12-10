@@ -1,0 +1,42 @@
+name: ci
+
+# Three things a reviewer would check by hand, run on every push:
+#   1. the snapshot passes its own integrity gate,
+#   2. the gate still catches damaged data (11 mutation cases),
+#   3. the committed charts really are the rendering of the committed snapshot
+#      (regenerate and diff — a stale generated file fails the build).
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Snapshot integrity gate
+        run: python3 scripts/verify_snapshot.py
+
+      - name: The gate catches real defects
+        run: python3 scripts/test_checks.py
+
+      - name: Committed charts match the committed snapshot
+        run: |
+          python3 scripts/render_charts.py
+          if ! git diff --quiet -- docs/chart-rotation.svg docs/chart-survival.svg; then
+            echo "::error::docs/chart-*.svg do not match data/snapshot.json — run python3 scripts/render_charts.py and commit"
+            git --no-pager diff --stat -- docs/chart-rotation.svg docs/chart-survival.svg
+            exit 1
+          fi
+          echo "charts are the current rendering of the snapshot"
