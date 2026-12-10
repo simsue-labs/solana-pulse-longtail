@@ -1,0 +1,61 @@
+name: refresh-snapshot
+
+# The app reads a committed snapshot, so "live data" has to mean something.
+# This job rebuilds that snapshot from the APIs every 6 hours, checks it, redraws
+# the charts and commits only when the numbers actually moved. If a check fails
+# the job fails and no data is committed — the repo keeps the last good snapshot.
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-snapshot
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild the snapshot from CoinGecko + GeckoTerminal
+        env:
+          # Optional: a Demo/Analyst key raises the rate limit. Without the secret
+          # the builder uses the public tier, which is what a reviewer would use.
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          COINGECKO_API_TIER: ${{ secrets.COINGECKO_API_TIER }}
+          SOLANA_PULSE_CALL_SLEEP: '4.5'
+          SOLANA_PULSE_PAGE_SLEEP: '2.5'
+        run: python3 scripts/fetch_snapshot.py
+
+      - name: Verify the snapshot (this is the gate)
+        run: python3 scripts/verify_snapshot.py
+
+      - name: Prove the checks still catch defects
+        run: python3 scripts/test_checks.py
+
+      - name: Redraw the two repo charts from the new snapshot
+        run: python3 scripts/render_charts.py
+
+      - name: Commit only if the data changed
+        run: |
+          if git diff --quiet -- data/snapshot.json docs/chart-rotation.svg docs/chart-survival.svg; then
+            echo "snapshot unchanged — nothing to commit"
+            exit 0
+          fi
+          git config user.name  "solana-pulse-bot"
+          git config user.email "solana-pulse-bot@users.noreply.github.com"
+          git add data/snapshot.json docs/chart-rotation.svg docs/chart-survival.svg \
+                  docs/chart-rotation.png docs/chart-survival.png
+          git commit -m "data: refresh the snapshot from CoinGecko + GeckoTerminal ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push

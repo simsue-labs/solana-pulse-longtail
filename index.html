@@ -315,7 +315,9 @@
         <li><b>Coverage.</b> The pool sample is the highest-volume Solana pools the public API returns (200 pools, 10 pages). Pools with no 24h volume are not in it, so the sample is survivorship-biased by construction.</li>
         <li><b>Cross-section, not tracking.</b> Cohorts are compared at one instant; we do not follow the same pool over time. A 1–7 day cohort therefore mixes pools that were strong at launch with pools that just listed.</li>
         <li><b>Weighted returns are not index returns.</b> They are the market-cap-weighted return of each narrative's top 30 constituents, a momentum proxy, not a tradable index.</li>
-        <li><b>Snapshot age.</b> Every figure carries its capture time; the app never presents stale data as live.</li>
+        <li><b>Snapshot age.</b> Every figure carries its capture time; the app never presents stale data as live. The header badge shows that age, computed in the browser from <code>meta.fetched_at_utc</code>.</li>
+        <li><b>Fresh inputs only.</b> The builder keeps a build cache so an interrupted run can resume past a rate limit, but a cached response is reused only while it is younger than <code>meta.cache.max_age_seconds</code> (15 min). Older entries are refetched, so no number in the snapshot can be older than that window, and <code>meta.cache</code> records how many were hits, fresh fetches and expired.</li>
+        <li><b>Outlier rule.</b> A constituent whose 24h or 7d print exceeds ±1,000% is a redenomination or scaling artifact, not a return. It is dropped from that narrative's weighted return and named in <code>narratives[].outliers_excluded</code>, and the generated note says how many were excluded.</li>
       </ul>
     </div>
     <div class="card">
@@ -425,7 +427,12 @@ function boot() {
 function renderAll(mode) {
   var meta = (DATA && DATA.meta) || {};
   var stamp = meta.fetched_at_utc || "—";
-  document.getElementById("dataBadge").textContent = mode === "live" ? "live prices" : "snapshot";
+  function ageLabel(iso){ if(!iso) return ""; var t=Date.parse(iso); if(isNaN(t)) return "";
+    var m=Math.max(0,Math.round((Date.now()-t)/60000));
+    if(m<60) return m+" min old"; var h=Math.round(m/60); if(h<48) return h+" h old"; return Math.round(h/24)+" d old"; }
+  var age = ageLabel(stamp);
+  document.getElementById("dataBadge").textContent = mode === "live" ? "live prices" : ("snapshot" + (age ? " · " + age : ""));
+  document.getElementById("dataBadge").title = age ? ("data/snapshot.json captured " + stamp + " (" + age + ")") : "";
   document.getElementById("footerTime").textContent = stamp;
   document.getElementById("noteMeta").textContent = "generated from measured fields · data " + stamp;
   document.getElementById("errCount").textContent = String(window.__pulseErrors.length);
