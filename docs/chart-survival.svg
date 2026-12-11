@@ -1,29 +1,29 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='940' height='520' viewBox='0 0 940 520' font-family='ui-monospace,SFMono-Regular,Menlo,monospace'>
 <rect x='0.0' y='0.0' width='940.0' height='520.0' fill='#0b0e14'/>
 <text x='28.0' y='36.0' fill='#e8ecf4' font-size='19' text-anchor='start' font-weight='600'>Launch survival: liquidity by pool age cohort</text>
-<text x='28.0' y='58.0' fill='#7d879c' font-size='12' text-anchor='start'>snapshot captured 2026-12-10T23:45:45Z · every value read from data/snapshot.json</text>
+<text x='28.0' y='58.0' fill='#7d879c' font-size='12' text-anchor='start'>snapshot captured 2026-12-11T02:04:35Z · every value read from data/snapshot.json</text>
 <text x='70.0' y='86.0' fill='#9aa5bd' font-size='13' text-anchor='start'>median liquidity (log scale, USD)</text>
 <rect x='70.0' y='100.0' width='380.0' height='300.0' fill='#111725' stroke='#243049' stroke-width='1'/>
 <rect x='88.2' y='355.7' width='39.5' height='18.3' fill='#5b9dff' fill-opacity='0.85'/>
-<text x='108.0' y='347.7' fill='#e8ecf4' font-size='11' text-anchor='middle'>$1,186</text>
+<text x='108.0' y='347.7' fill='#e8ecf4' font-size='11' text-anchor='middle'>$1,179</text>
 <text x='108.0' y='392.0' fill='#7d879c' font-size='11' text-anchor='middle'>&lt; 24h</text>
 <text x='108.0' y='416.0' fill='#4f5b78' font-size='10' text-anchor='middle'>n=120</text>
-<rect x='164.2' y='339.4' width='39.5' height='34.6' fill='#5b9dff' fill-opacity='0.85'/>
-<text x='184.0' y='331.4' fill='#e8ecf4' font-size='11' text-anchor='middle'>$1,788</text>
+<rect x='164.2' y='346.0' width='39.5' height='28.0' fill='#5b9dff' fill-opacity='0.85'/>
+<text x='184.0' y='338.0' fill='#e8ecf4' font-size='11' text-anchor='middle'>$1,503</text>
 <text x='184.0' y='392.0' fill='#7d879c' font-size='11' text-anchor='middle'>1-7d</text>
-<text x='184.0' y='416.0' fill='#4f5b78' font-size='10' text-anchor='middle'>n=29</text>
-<rect x='240.2' y='208.4' width='39.5' height='165.6' fill='#5b9dff' fill-opacity='0.85'/>
-<text x='260.0' y='200.4' fill='#e8ecf4' font-size='11' text-anchor='middle'>$48,505</text>
+<text x='184.0' y='416.0' fill='#4f5b78' font-size='10' text-anchor='middle'>n=34</text>
+<rect x='240.2' y='215.9' width='39.5' height='158.1' fill='#5b9dff' fill-opacity='0.85'/>
+<text x='260.0' y='207.9' fill='#e8ecf4' font-size='11' text-anchor='middle'>$39,670</text>
 <text x='260.0' y='392.0' fill='#7d879c' font-size='11' text-anchor='middle'>7-30d</text>
-<text x='260.0' y='416.0' fill='#4f5b78' font-size='10' text-anchor='middle'>n=7</text>
-<rect x='316.2' y='165.4' width='39.5' height='208.6' fill='#5b9dff' fill-opacity='0.85'/>
-<text x='336.0' y='157.4' fill='#e8ecf4' font-size='11' text-anchor='middle'>$143,267</text>
+<text x='260.0' y='416.0' fill='#4f5b78' font-size='10' text-anchor='middle'>n=6</text>
+<rect x='316.2' y='165.6' width='39.5' height='208.4' fill='#5b9dff' fill-opacity='0.85'/>
+<text x='336.0' y='157.6' fill='#e8ecf4' font-size='11' text-anchor='middle'>$140,795</text>
 <text x='336.0' y='392.0' fill='#7d879c' font-size='11' text-anchor='middle'>30-90d</text>
 <text x='336.0' y='416.0' fill='#4f5b78' font-size='10' text-anchor='middle'>n=1</text>
 <rect x='392.2' y='138.7' width='39.5' height='235.3' fill='#5b9dff' fill-opacity='0.85'/>
-<text x='412.0' y='130.7' fill='#e8ecf4' font-size='11' text-anchor='middle'>$280,766</text>
+<text x='412.0' y='130.7' fill='#e8ecf4' font-size='11' text-anchor='middle'>$277,105</text>
 <text x='412.0' y='392.0' fill='#7d879c' font-size='11' text-anchor='middle'>&gt; 90d</text>
-<text x='412.0' y='416.0' fill='#4f5b78' font-size='10' text-anchor='middle'>n=41</text>
+<text x='412.0' y='416.0' fill='#4f5b78' font-size='10' text-anchor='middle'>n=39</text>
 <text x='520.0' y='86.0' fill='#9aa5bd' font-size='13' text-anchor='start'>share of cohort still under $5k liquidity</text>
 <rect x='520.0' y='100.0' width='380.0' height='300.0' fill='#111725' stroke='#243049' stroke-width='1'/>
 <line x1='520.0' y1='374.0' x2='900.0' y2='374.0' stroke='#1b2333' stroke-width='1'/>
@@ -36,14 +36,14 @@
 <text x='512.0' y='187.5' fill='#7d879c' font-size='10' text-anchor='end'>75%</text>
 <line x1='520.0' y1='120.0' x2='900.0' y2='120.0' stroke='#1b2333' stroke-width='1'/>
 <text x='512.0' y='124.0' fill='#7d879c' font-size='10' text-anchor='end'>100%</text>
-<rect x='538.2' y='194.2' width='39.5' height='179.8' fill='#ffb86b' fill-opacity='0.9'/>
-<text x='558.0' y='186.2' fill='#e8ecf4' font-size='11' text-anchor='middle'>71%</text>
+<rect x='538.2' y='179.2' width='39.5' height='194.8' fill='#ffb86b' fill-opacity='0.9'/>
+<text x='558.0' y='171.2' fill='#e8ecf4' font-size='11' text-anchor='middle'>77%</text>
 <text x='558.0' y='392.0' fill='#7d879c' font-size='11' text-anchor='middle'>&lt; 24h</text>
-<rect x='614.2' y='233.8' width='39.5' height='140.2' fill='#ffb86b' fill-opacity='0.9'/>
-<text x='634.0' y='225.8' fill='#e8ecf4' font-size='11' text-anchor='middle'>55%</text>
+<rect x='614.2' y='209.7' width='39.5' height='164.3' fill='#ffb86b' fill-opacity='0.9'/>
+<text x='634.0' y='201.7' fill='#e8ecf4' font-size='11' text-anchor='middle'>65%</text>
 <text x='634.0' y='392.0' fill='#7d879c' font-size='11' text-anchor='middle'>1-7d</text>
-<rect x='690.2' y='337.7' width='39.5' height='36.3' fill='#ffb86b' fill-opacity='0.9'/>
-<text x='710.0' y='329.7' fill='#e8ecf4' font-size='11' text-anchor='middle'>14%</text>
+<rect x='690.2' y='331.6' width='39.5' height='42.4' fill='#ffb86b' fill-opacity='0.9'/>
+<text x='710.0' y='323.6' fill='#e8ecf4' font-size='11' text-anchor='middle'>17%</text>
 <text x='710.0' y='392.0' fill='#7d879c' font-size='11' text-anchor='middle'>7-30d</text>
 <rect x='766.2' y='374.0' width='39.5' height='0.0' fill='#ffb86b' fill-opacity='0.9'/>
 <text x='786.0' y='366.0' fill='#e8ecf4' font-size='11' text-anchor='middle'>0%</text>
@@ -51,5 +51,5 @@
 <rect x='842.2' y='374.0' width='39.5' height='0.0' fill='#ffb86b' fill-opacity='0.9'/>
 <text x='862.0' y='366.0' fill='#e8ecf4' font-size='11' text-anchor='middle'>0%</text>
 <text x='862.0' y='392.0' fill='#7d879c' font-size='11' text-anchor='middle'>&gt; 90d</text>
-<text x='70.0' y='496.0' fill='#7d879c' font-size='11' text-anchor='start'>cross-section of 198 top-volume Solana pools · survivorship-biased by construction (pools without 24h volume are not indexed)</text>
+<text x='70.0' y='496.0' fill='#7d879c' font-size='11' text-anchor='start'>cross-section of 200 top-volume Solana pools · survivorship-biased by construction (pools without 24h volume are not indexed)</text>
 </svg>
