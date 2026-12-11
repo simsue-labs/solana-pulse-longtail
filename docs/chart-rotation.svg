@@ -1,73 +1,77 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='940' height='560' viewBox='0 0 940 560' font-family='ui-monospace,SFMono-Regular,Menlo,monospace'>
 <rect x='0.0' y='0.0' width='940.0' height='560.0' fill='#0b0e14'/>
 <text x='28.0' y='36.0' fill='#e8ecf4' font-size='19' text-anchor='start' font-weight='600'>Narrative rotation: 7-day vs 24-hour weighted return</text>
-<text x='28.0' y='58.0' fill='#7d879c' font-size='12' text-anchor='start'>snapshot captured 2026-12-11T02:04:35Z · every value read from data/snapshot.json</text>
+<text x='28.0' y='58.0' fill='#7d879c' font-size='12' text-anchor='start'>snapshot captured 2026-12-11T08:15:17Z · every value read from data/snapshot.json</text>
 <rect x='62.0' y='92.0' width='546.0' height='402.0' fill='#111725' stroke='#243049' stroke-width='1'/>
 <text x='62.0' y='84.0' fill='#4f5b78' font-size='10' text-anchor='start'>y: 24h weighted return   x: 7d weighted return</text>
-<line x1='79.7' y1='92.0' x2='79.7' y2='494.0' stroke='#1b2333' stroke-width='1'/>
-<text x='79.7' y='512.0' fill='#7d879c' font-size='11' text-anchor='middle'>-12%</text>
-<line x1='190.5' y1='92.0' x2='190.5' y2='494.0' stroke='#1b2333' stroke-width='1'/>
-<text x='190.5' y='512.0' fill='#7d879c' font-size='11' text-anchor='middle'>-10%</text>
-<line x1='301.2' y1='92.0' x2='301.2' y2='494.0' stroke='#1b2333' stroke-width='1'/>
-<text x='301.2' y='512.0' fill='#7d879c' font-size='11' text-anchor='middle'>-8%</text>
-<line x1='412.0' y1='92.0' x2='412.0' y2='494.0' stroke='#1b2333' stroke-width='1'/>
-<text x='412.0' y='512.0' fill='#7d879c' font-size='11' text-anchor='middle'>-6%</text>
-<line x1='522.7' y1='92.0' x2='522.7' y2='494.0' stroke='#1b2333' stroke-width='1'/>
-<text x='522.7' y='512.0' fill='#7d879c' font-size='11' text-anchor='middle'>-4%</text>
-<line x1='62.0' y1='376.2' x2='608.0' y2='376.2' stroke='#1b2333' stroke-width='1'/>
-<text x='54.0' y='380.2' fill='#7d879c' font-size='11' text-anchor='end'>-2%</text>
-<line x1='62.0' y1='250.2' x2='608.0' y2='250.2' stroke='#1b2333' stroke-width='1'/>
-<text x='54.0' y='254.2' fill='#7d879c' font-size='11' text-anchor='end'>0%</text>
-<line x1='62.0' y1='124.1' x2='608.0' y2='124.1' stroke='#1b2333' stroke-width='1'/>
-<text x='54.0' y='128.1' fill='#7d879c' font-size='11' text-anchor='end'>2%</text>
-<line x1='62.0' y1='250.2' x2='608.0' y2='250.2' stroke='#4a5573' stroke-width='1' stroke-dasharray='4 4'/>
+<line x1='71.6' y1='92.0' x2='71.6' y2='494.0' stroke='#1b2333' stroke-width='1'/>
+<text x='71.6' y='512.0' fill='#7d879c' font-size='11' text-anchor='middle'>-12%</text>
+<line x1='178.5' y1='92.0' x2='178.5' y2='494.0' stroke='#1b2333' stroke-width='1'/>
+<text x='178.5' y='512.0' fill='#7d879c' font-size='11' text-anchor='middle'>-10%</text>
+<line x1='285.3' y1='92.0' x2='285.3' y2='494.0' stroke='#1b2333' stroke-width='1'/>
+<text x='285.3' y='512.0' fill='#7d879c' font-size='11' text-anchor='middle'>-8%</text>
+<line x1='392.2' y1='92.0' x2='392.2' y2='494.0' stroke='#1b2333' stroke-width='1'/>
+<text x='392.2' y='512.0' fill='#7d879c' font-size='11' text-anchor='middle'>-6%</text>
+<line x1='499.0' y1='92.0' x2='499.0' y2='494.0' stroke='#1b2333' stroke-width='1'/>
+<text x='499.0' y='512.0' fill='#7d879c' font-size='11' text-anchor='middle'>-4%</text>
+<line x1='605.9' y1='92.0' x2='605.9' y2='494.0' stroke='#1b2333' stroke-width='1'/>
+<text x='605.9' y='512.0' fill='#7d879c' font-size='11' text-anchor='middle'>-2%</text>
+<line x1='62.0' y1='421.5' x2='608.0' y2='421.5' stroke='#1b2333' stroke-width='1'/>
+<text x='54.0' y='425.5' fill='#7d879c' font-size='11' text-anchor='end'>-6%</text>
+<line x1='62.0' y1='314.2' x2='608.0' y2='314.2' stroke='#1b2333' stroke-width='1'/>
+<text x='54.0' y='318.2' fill='#7d879c' font-size='11' text-anchor='end'>-4%</text>
+<line x1='62.0' y1='206.9' x2='608.0' y2='206.9' stroke='#1b2333' stroke-width='1'/>
+<text x='54.0' y='210.9' fill='#7d879c' font-size='11' text-anchor='end'>-2%</text>
+<line x1='62.0' y1='99.5' x2='608.0' y2='99.5' stroke='#1b2333' stroke-width='1'/>
+<text x='54.0' y='103.5' fill='#7d879c' font-size='11' text-anchor='end'>0%</text>
+<line x1='62.0' y1='99.5' x2='608.0' y2='99.5' stroke='#4a5573' stroke-width='1' stroke-dasharray='4 4'/>
 <text x='70.0' y='108.0' fill='#4f5b78' font-size='10' text-anchor='start'>7d weak / 24h strong</text>
 <text x='600.0' y='108.0' fill='#4f5b78' font-size='10' text-anchor='end'>both up</text>
 <text x='70.0' y='486.0' fill='#4f5b78' font-size='10' text-anchor='start'>both down</text>
 <text x='600.0' y='486.0' fill='#4f5b78' font-size='10' text-anchor='end'>7d strong / 24h weak</text>
 <text x='335.0' y='540.0' fill='#9aa5bd' font-size='12' text-anchor='middle'>x: 7-day market-cap-weighted return of the narrative's top 30 constituents</text>
-<circle cx='524.9' cy='399.5' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
-<text x='524.9' y='403.5' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>1</text>
-<circle cx='524.9' cy='186.5' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
-<text x='524.9' y='190.5' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>2</text>
-<circle cx='356.6' cy='379.3' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
-<text x='356.6' y='383.3' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>3</text>
-<circle cx='299.0' cy='293.6' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
-<text x='299.0' y='297.6' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>4</text>
-<circle cx='214.8' cy='344.7' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
-<text x='214.8' y='348.7' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>5</text>
-<circle cx='169.4' cy='308.1' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
-<text x='169.4' y='312.1' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>6</text>
-<circle cx='145.1' cy='296.8' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
-<text x='145.1' y='300.8' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>7</text>
+<circle cx='527.9' cy='195.0' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
+<text x='527.9' y='199.0' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>1</text>
+<circle cx='480.3' cy='210.1' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
+<text x='480.3' y='214.1' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>2</text>
+<circle cx='436.5' cy='172.5' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
+<text x='436.5' y='176.5' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>3</text>
+<circle cx='389.0' cy='413.5' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
+<text x='389.0' y='417.5' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>4</text>
+<circle cx='278.9' cy='242.3' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
+<text x='278.9' y='246.3' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>5</text>
+<circle cx='174.7' cy='334.6' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
+<text x='174.7' y='338.6' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>6</text>
+<circle cx='142.1' cy='260.5' r='11' fill='#ff7b8a' fill-opacity='0.9' stroke='#0b0e14' stroke-width='2'/>
+<text x='142.1' y='264.5' fill='#0b0e14' font-size='11' text-anchor='middle' font-weight='600'>7</text>
 <text x='634.0' y='82.0' fill='#9aa5bd' font-size='11' text-anchor='start'>narrative / 7d / 24h</text>
 <circle cx='641.0' cy='96.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='100.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>1</text>
 <text x='658.0' y='100.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Real World Assets (RWA)</text>
-<text x='658.0' y='114.0' fill='#7d879c' font-size='10' text-anchor='start'>-4.0% 7d   -2.4% 24h</text>
+<text x='658.0' y='114.0' fill='#7d879c' font-size='10' text-anchor='start'>-3.5% 7d   -1.8% 24h</text>
 <circle cx='641.0' cy='123.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='127.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>2</text>
 <text x='658.0' y='127.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Gaming (GameFi)</text>
-<text x='658.0' y='141.0' fill='#7d879c' font-size='10' text-anchor='start'>-4.0% 7d   +1.0% 24h</text>
+<text x='658.0' y='141.0' fill='#7d879c' font-size='10' text-anchor='start'>-4.3% 7d   -2.1% 24h</text>
 <circle cx='641.0' cy='150.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='154.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>3</text>
-<text x='658.0' y='154.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Artificial Intelligence (AI)</text>
-<text x='658.0' y='168.0' fill='#7d879c' font-size='10' text-anchor='start'>-7.0% 7d   -2.0% 24h</text>
+<text x='658.0' y='154.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Decentralized Finance (DeFi)</text>
+<text x='658.0' y='168.0' fill='#7d879c' font-size='10' text-anchor='start'>-5.2% 7d   -1.4% 24h</text>
 <circle cx='641.0' cy='177.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='181.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>4</text>
-<text x='658.0' y='181.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Decentralized Finance (DeFi)</text>
-<text x='658.0' y='195.0' fill='#7d879c' font-size='10' text-anchor='start'>-8.0% 7d   -0.7% 24h</text>
+<text x='658.0' y='181.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Artificial Intelligence (AI)</text>
+<text x='658.0' y='195.0' fill='#7d879c' font-size='10' text-anchor='start'>-6.1% 7d   -5.8% 24h</text>
 <circle cx='641.0' cy='204.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='208.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>5</text>
 <text x='658.0' y='208.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Liquid Staking Tokens</text>
-<text x='658.0' y='222.0' fill='#7d879c' font-size='10' text-anchor='start'>-9.6% 7d   -1.5% 24h</text>
+<text x='658.0' y='222.0' fill='#7d879c' font-size='10' text-anchor='start'>-8.1% 7d   -2.7% 24h</text>
 <circle cx='641.0' cy='231.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='235.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>6</text>
 <text x='658.0' y='235.0' fill='#e8ecf4' font-size='12' text-anchor='start'>DePIN</text>
-<text x='658.0' y='249.0' fill='#7d879c' font-size='10' text-anchor='start'>-10.4% 7d   -0.9% 24h</text>
+<text x='658.0' y='249.0' fill='#7d879c' font-size='10' text-anchor='start'>-10.1% 7d   -4.4% 24h</text>
 <circle cx='641.0' cy='258.0' r='8' fill='#ff7b8a' fill-opacity='0.9'/>
 <text x='641.0' y='262.0' fill='#0b0e14' font-size='10' text-anchor='middle' font-weight='600'>7</text>
-<text x='658.0' y='262.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Meme (drop 1)</text>
-<text x='658.0' y='276.0' fill='#7d879c' font-size='10' text-anchor='start'>-10.8% 7d   -0.7% 24h</text>
-<text x='634.0' y='299.0' fill='#4f5b78' font-size='10' text-anchor='start'>1 constituent print(s) &gt; +/-1000% excluded</text>
+<text x='658.0' y='262.0' fill='#e8ecf4' font-size='12' text-anchor='start'>Meme</text>
+<text x='658.0' y='276.0' fill='#7d879c' font-size='10' text-anchor='start'>-10.7% 7d   -3.0% 24h</text>
+<text x='634.0' y='299.0' fill='#4f5b78' font-size='10' text-anchor='start'>no constituent print exceeded the +/-1000% bound</text>
 </svg>
